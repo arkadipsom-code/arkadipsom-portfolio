@@ -35,7 +35,6 @@ export default function Experiences() {
                 className="editorial-heading text-xl font-normal text-[var(--text-color)] underline underline-offset-4 decoration-[var(--border-color)] hover:decoration-[var(--accent-green)] transition-colors inline-flex items-center leading-tight group"
               >
                 <span>{exp.company}</span>
-                <ExperienceArrowIcon />
               </a>
               <span className="text-xs text-[var(--text-muted)]">{exp.period}</span>
             </div>

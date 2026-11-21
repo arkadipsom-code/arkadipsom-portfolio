@@ -29,7 +29,7 @@ export default function Home() {
 
   return (
     <div className="space-y-8 sm:space-y-10 animate-fade-in">
-      <div className="space-y-4">
+      <div className="space-y-6">
         <h1 className="editorial-heading text-3xl sm:text-4xl md:text-5xl font-normal leading-tight text-[var(--text-color)]">
           I focus on engineering <span className="text-green-accent font-medium">sustainable</span> and <span className="text-green-accent font-medium">scalable</span> solutions across technology, business strategy and infrastructure.
         </h1>
@@ -41,7 +41,7 @@ export default function Home() {
             rel="noopener noreferrer"
             className="text-[var(--text-color)] font-medium underline underline-offset-4 decoration-[var(--border-color)] hover:decoration-[var(--accent-green)] transition-colors inline-flex items-center"
           >
-            IIEST Shibpur <ArrowIcon />
+            IIEST Shibpur
           </a>
           . I bridge core domain knowledge with analytical models and predictive systems to solve complex operational, environmental and strategic challenges.
         </p>

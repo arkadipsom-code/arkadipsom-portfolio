@@ -1,11 +1,11 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Hedvig+Letters+Sans&family=Montserrat:wght@700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Hedvig+Letters+Sans&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&family=Montserrat:wght@700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap");
 @import "tailwindcss";
 
 @variant dark (&:where(.dark, .dark *));
 
 :root {
-  --font-heading: "Hedvig Letters Sans", sans-serif;
-  --font-body: "Geist", -apple-system, sans-serif;
+  --font-heading: "Source Serif 4", serif;
+  --font-body: "Inter", -apple-system, sans-serif;
 
   --bg-color: #fafafa;
   --text-color: #17181a;

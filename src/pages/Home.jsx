@@ -43,14 +43,11 @@ export default function Home() {
           >
             IIEST Shibpur
           </a>
-          . I bridge core domain knowledge with analytical models and predictive systems to solve complex operational, environmental and strategic challenges.
+          . Academically, I maintain a <span className="text-[var(--text-color)] font-medium">7.99 CGPA</span> (till 4th semester) in B.Tech Civil Engineering, having previously secured <span className="text-[var(--text-color)] font-medium">87.8%</span> in 12th grade and <span className="text-[var(--text-color)] font-medium">97.8%</span> in 10th grade.
         </p>
       </div>
 
-      <div className="space-y-5 text-base text-[var(--text-muted)] leading-relaxed max-w-3xl border-t border-[var(--border-color)]/40 pt-6">
-        <p>
-          Academically, I maintain a <span className="text-[var(--text-color)] font-medium">7.99 CGPA</span> (till 4th semester) in B.Tech Civil Engineering, having previously secured <span className="text-[var(--text-color)] font-medium">87.8%</span> in 12th grade and <span className="text-[var(--text-color)] font-medium">97.8%</span> in 10th grade.
-        </p>
+      <div className="space-y-5 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-3xl pt-2">
         <p>
           My work spans sustainable infrastructure systems, data-driven optimization and modern software engineering. Whether modeling resource efficiency, building predictive analytics platforms or evaluating low-carbon environmental interventions, I prioritize long-term scalability and practical feasibility to drive strategic impact at the intersection of technology, engineering and enterprise operations.
         </p>

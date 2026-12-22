@@ -69,7 +69,7 @@ const handleSpotlightClick = () => {
         {/* Actions & Direct Links */}
         <div className="pt-2 flex flex-wrap items-center gap-4 sm:gap-5">
           <a
-            href="/resumes/resume.pdf"
+            href="/resumes/resume-consultancy-v3.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="px-5 py-2.5 text-[15px] font-medium rounded-full border border-[var(--border-hover)] bg-[var(--bg-surface)] text-[var(--text-color)] hover:bg-[var(--bg-surface-hover)] inline-flex items-center gap-1.5"

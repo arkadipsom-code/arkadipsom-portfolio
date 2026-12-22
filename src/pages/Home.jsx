@@ -8,7 +8,7 @@ export default function Home({ onNavigate, onSelectWriting }) {
   label: 'Latest · Dec 2026', // or just 'Latest' / 'Just out'
   title: 'Diljit came to Salt Lake Stadium. I logged the traffic jam.',
   description:
-    'A four-hour rush job with the TomTom API turned into 16 hours of live Kolkata traffic data. What moved, what froze and where my own setup broke.',
+    'A two-hour rush job with the TomTom API turned into 16 hours of live Kolkata traffic data. What moved, what froze and where my own setup broke.',
   ctaLabel: 'Check it out',
   type: 'writing',
   target: 'vybk-stadium-concert-traffic-study',

@@ -1,40 +1,48 @@
 import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { writings } from '../data/writingsData';
 
 export default function Writings({ onSelectWriting }) {
   return (
-    <div className="space-y-8 animate-fade-in">
-      <h1 className="editorial-heading text-2xl font-normal text-[var(--text-muted)]">
-        My Writings
+    <div className="w-full space-y-12">
+      <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-[var(--text-color)]">
+        Writings
       </h1>
 
-      <div className="space-y-8">
+      <div className="border-t border-[var(--border-color)] divide-y divide-[var(--border-color)]">
         {writings.map((item) => (
-          <div key={item.slug} className="space-y-2.5 pb-6 border-b border-[var(--border-color)]/40 last:border-b-0">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <article key={item.slug} className="py-6 sm:py-7 space-y-2.5">
+            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5">
               <button
                 onClick={() => onSelectWriting(item.slug)}
-                className="text-left editorial-heading text-xl font-normal text-[var(--text-color)] underline underline-offset-4 decoration-[var(--border-color)] hover:decoration-[var(--accent-green)] transition-colors inline-flex items-center leading-tight cursor-pointer"
+                className="text-left text-xl sm:text-[22px] font-medium tracking-tight text-[var(--text-color)] hover:opacity-80 inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <span>{item.title}</span>
+                <ArrowUpRight
+                  size={16}
+                  strokeWidth={1.75}
+                  className="text-[var(--text-muted)] shrink-0"
+                />
               </button>
-              <span className="text-xs text-[var(--text-muted)]">
-                {item.date} • <span className="text-[var(--accent-green)] font-medium">{item.readTime}</span>
+
+              <span className="text-sm text-[var(--text-subtle)] shrink-0">
+                {item.date} · {item.readTime}
               </span>
             </div>
 
-            <div className="flex flex-wrap gap-2 pt-0.5">
+            <div className="flex flex-wrap gap-x-2 text-sm text-[var(--text-subtle)]">
               {item.tags.map((tag, idx) => (
-                <span key={idx} className="text-xs text-[var(--text-muted)]">
-                  {tag}{idx < item.tags.length - 1 ? ' • ' : ''}
+                <span key={idx}>
+                  {tag}
+                  {idx < item.tags.length - 1 ? ' ·' : ''}
                 </span>
               ))}
             </div>
 
-            <p className="text-sm text-[var(--text-muted)] leading-relaxed pt-0.5">
+            <p className="text-[15px] sm:text-base text-[var(--text-muted)] leading-relaxed max-w-4xl pt-0.5">
               {item.description}
             </p>
-          </div>
+          </article>
         ))}
       </div>
     </div>

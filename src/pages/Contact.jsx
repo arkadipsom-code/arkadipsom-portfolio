@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { Copy, Check } from 'lucide-react';
-import { ArrowIcon } from '../App';
+import { ArrowUpRight, Copy, Check } from 'lucide-react';
 
 export default function Contact() {
   const [status, setStatus] = useState('');
@@ -38,115 +37,138 @@ export default function Contact() {
   };
 
   return (
-    <div className="animate-fade-in space-y-8">
-      <div className="text-base sm:text-lg text-[var(--text-color)] leading-relaxed max-w-2xl flex flex-wrap items-center gap-2">
-        <span>Reach out directly via</span>
-        <div className="inline-flex items-center gap-2">
-          <a
-            href="mailto:arkadipsom@gmail.com"
-            className="font-semibold underline underline-offset-4 decoration-[var(--border-color)] hover:decoration-[var(--accent-green)] transition-colors"
-          >
-            arkadipsom@gmail.com
-          </a>
-          <button
-            onClick={handleCopyEmail}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md border border-[var(--border-color)] bg-[var(--bg-color)] text-[var(--text-color)] hover:border-[var(--accent-green)] transition-all cursor-pointer"
-            title="Copy email address"
-          >
-            {copied ? (
-              <>
-                <Check size={13} className="text-[var(--accent-green)]" />
-                <span className="text-[var(--accent-green)]">Copied</span>
-              </>
-            ) : (
-              <>
-                <Copy size={13} className="text-[var(--text-muted)]" />
-                <span>Copy</span>
-              </>
+    <div className="w-full space-y-12">
+      <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-[var(--text-color)]">
+        Contact
+      </h1>
+
+      <div className="grid grid-cols-1 md:grid-cols-[1fr_1.35fr] gap-10 md:gap-14 border-t border-[var(--border-color)] pt-10">
+        {/* Left: Direct Info */}
+        <div className="space-y-8">
+          <div className="space-y-3">
+            <div className="text-sm text-[var(--text-subtle)]">Email</div>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="mailto:arkadipsom@gmail.com"
+                className="text-base font-medium text-[var(--text-color)] underline underline-offset-4 decoration-[var(--border-hover)] hover:decoration-[var(--text-color)]"
+              >
+                arkadipsom@gmail.com
+              </a>
+              <button
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-full border border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-color)] hover:border-[var(--border-hover)] cursor-pointer"
+                title="Copy email address"
+              >
+                {copied ? (
+                  <>
+                    <Check size={13} />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy size={13} className="text-[var(--text-muted)]" />
+                    <span>Copy</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+
+          <div className="space-y-2 pt-3 border-t border-[var(--border-color)]">
+            <div className="text-sm text-[var(--text-subtle)] pb-1">Socials</div>
+            <div className="flex flex-col divide-y divide-[var(--border-color)]">
+              <a
+                href="https://linkedin.com/in/arkadip-som"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-3.5 text-base text-[var(--text-muted)] hover:text-[var(--text-color)] inline-flex items-center justify-between"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight size={16} strokeWidth={1.75} />
+              </a>
+              <a
+                href="https://www.instagram.com/arkadipsom"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-3.5 text-base text-[var(--text-muted)] hover:text-[var(--text-color)] inline-flex items-center justify-between"
+              >
+                <span>Instagram</span>
+                <ArrowUpRight size={16} strokeWidth={1.75} />
+              </a>
+              <a
+                href="https://x.com/arkadip_som"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-3.5 text-base text-[var(--text-muted)] hover:text-[var(--text-color)] inline-flex items-center justify-between"
+              >
+                <span>Twitter / X</span>
+                <ArrowUpRight size={16} strokeWidth={1.75} />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Formspree Panel */}
+        <form
+          onSubmit={handleSubmit}
+          className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 sm:p-8 space-y-5"
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div className="space-y-2">
+              <label className="text-sm text-[var(--text-muted)]">Name</label>
+              <input
+                type="text"
+                name="name"
+                required
+                placeholder="Your Name"
+                className="w-full px-4 py-2.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-color)] text-[var(--text-color)] placeholder-[var(--text-subtle)] focus:outline-none focus:border-[var(--border-hover)] text-[15px]"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-sm text-[var(--text-muted)]">Email</label>
+              <input
+                type="email"
+                name="email"
+                required
+                placeholder="your@email.com"
+                className="w-full px-4 py-2.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-color)] text-[var(--text-color)] placeholder-[var(--text-subtle)] focus:outline-none focus:border-[var(--border-hover)] text-[15px]"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-sm text-[var(--text-muted)]">Message</label>
+            <textarea
+              name="message"
+              required
+              rows={4}
+              placeholder="Write your note here..."
+              className="w-full px-4 py-2.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-color)] text-[var(--text-color)] placeholder-[var(--text-subtle)] focus:outline-none focus:border-[var(--border-hover)] resize-none text-[15px]"
+            />
+          </div>
+
+          <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
+            <button
+              type="submit"
+              className="px-6 py-2.5 rounded-full bg-[var(--text-color)] text-[#111110] font-medium text-[15px] hover:opacity-90 cursor-pointer w-fit"
+            >
+              Send Message
+            </button>
+
+            {status === 'SUCCESS' && (
+              <p className="text-sm text-[var(--text-color)]">
+                Message sent successfully.
+              </p>
             )}
-          </button>
-        </div>
-        <span>or connect across social platforms:</span>
-      </div>
-
-      <div className="flex items-center gap-6 text-sm text-[var(--text-muted)] pb-6 border-b border-[var(--border-color)]/40">
-        <a
-          href="https://linkedin.com/in/arkadip-som"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hover:text-[var(--text-color)] transition-colors inline-flex items-center"
-        >
-          Linkedin <ArrowIcon />
-        </a>
-        <a
-          href="https://www.instagram.com/arkadipsom"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hover:text-[var(--text-color)] transition-colors inline-flex items-center"
-        >
-          Instagram <ArrowIcon />
-        </a>
-        <a
-          href="https://x.com/arkadip_som"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hover:text-[var(--text-color)] transition-colors inline-flex items-center"
-        >
-          Twitter / X <ArrowIcon />
-        </a>
-      </div>
-
-      {/* Formspree Contact Form with Green Theme Details */}
-      <form onSubmit={handleSubmit} className="space-y-5 max-w-2xl pt-2">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div className="space-y-1.5">
-            <label className="text-xs text-[var(--text-muted)] font-medium">Name</label>
-            <input
-              type="text"
-              name="name"
-              required
-              placeholder="Your Name"
-              className="w-full px-4 py-2.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-color)] text-[var(--text-color)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-green)] transition-colors text-sm"
-            />
+            {status === 'ERROR' && (
+              <p className="text-sm text-[var(--text-muted)]">
+                Something went wrong. Please email directly.
+              </p>
+            )}
           </div>
-
-          <div className="space-y-1.5">
-            <label className="text-xs text-[var(--text-muted)] font-medium">Email</label>
-            <input
-              type="email"
-              name="email"
-              required
-              placeholder="your@email.com"
-              className="w-full px-4 py-2.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-color)] text-[var(--text-color)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-green)] transition-colors text-sm"
-            />
-          </div>
-        </div>
-
-        <div className="space-y-1.5">
-          <label className="text-xs text-[var(--text-muted)] font-medium">Message</label>
-          <textarea
-            name="message"
-            required
-            rows={4}
-            placeholder="Write your note here..."
-            className="w-full px-4 py-2.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-color)] text-[var(--text-color)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-green)] transition-colors resize-none text-sm"
-          />
-        </div>
-
-        <button
-          type="submit"
-          className="px-6 py-2.5 bg-[var(--accent-green)] text-white font-medium rounded-lg text-sm hover:opacity-90 transition-opacity cursor-pointer"
-        >
-          Send Message
-        </button>
-
-        {status === 'SUCCESS' && (
-          <p className="text-xs text-[var(--accent-green)]">Thank you! Your message has been sent successfully.</p>
-        )}
-        {status === 'ERROR' && (
-          <p className="text-xs text-rose-500">Something went wrong. Please try emailing directly.</p>
-        )}
-      </form>
+        </form>
+      </div>
     </div>
   );
 }

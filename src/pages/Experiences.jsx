@@ -1,52 +1,49 @@
 import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import experiencesData from '../data/experiences.json';
-
-const ExperienceArrowIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className="inline-block w-[1em] h-[1em] ml-1 self-center shrink-0"
-  >
-    <path d="M7 7h10v10" />
-    <path d="M7 17 17 7" />
-  </svg>
-);
 
 export default function Experiences() {
   return (
-    <div className="space-y-8 animate-fade-in">
-      <h1 className="editorial-heading text-2xl font-normal text-[var(--text-muted)]">
+    <div className="w-full space-y-12">
+      <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-[var(--text-color)]">
         Experiences
       </h1>
 
-      <div className="space-y-8">
+      <div className="border-t border-[var(--border-color)] divide-y divide-[var(--border-color)]">
         {experiencesData.map((exp) => (
-          <div key={exp.id} className="space-y-2.5 pb-6 border-b border-[var(--border-color)]/40 last:border-b-0">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <a
-                href={exp.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="editorial-heading text-xl font-normal text-[var(--text-color)] underline underline-offset-4 decoration-[var(--border-color)] hover:decoration-[var(--accent-green)] transition-colors inline-flex items-center leading-tight group"
-              >
-                <span>{exp.company}</span>
-              </a>
-              <span className="text-xs text-[var(--text-muted)]">{exp.period}</span>
+          <article
+            key={exp.id}
+            className="py-7 sm:py-8 grid grid-cols-1 md:grid-cols-[200px_1fr] gap-2.5 md:gap-12"
+          >
+            <div className="text-sm text-[var(--text-subtle)] pt-1">
+              {exp.period}
             </div>
 
-            <div className="text-xs text-[var(--text-muted)] font-medium">
-              {exp.role} {exp.location && `• ${exp.location}`}
-            </div>
+            <div className="space-y-2.5 max-w-4xl">
+              <div className="space-y-1">
+                <a
+                  href={exp.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xl sm:text-[22px] font-medium tracking-tight text-[var(--text-color)] hover:opacity-80 inline-flex items-center gap-1"
+                >
+                  <span>{exp.company}</span>
+                  <ArrowUpRight
+                    size={16}
+                    strokeWidth={1.75}
+                    className="text-[var(--text-muted)] shrink-0"
+                  />
+                </a>
+                <div className="text-sm text-[var(--text-muted)]">
+                  {exp.role} {exp.location && `· ${exp.location}`}
+                </div>
+              </div>
 
-            <p className="text-sm text-[var(--text-muted)] leading-relaxed pt-0.5">
-              {exp.description}
-            </p>
-          </div>
+              <p className="text-[15px] sm:text-base text-[var(--text-muted)] leading-relaxed pt-1">
+                {exp.description}
+              </p>
+            </div>
+          </article>
         ))}
       </div>
     </div>

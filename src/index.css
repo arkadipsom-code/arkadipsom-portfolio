@@ -1,91 +1,44 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Hedvig+Letters+Sans&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..700&family=Montserrat:wght@700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap");
 @import "tailwindcss";
 
-@variant dark (&:where(.dark, .dark *));
-
 :root {
-  --font-heading: "Source Serif 4", serif;
-  --font-body: "Inter", -apple-system, sans-serif;
+  --font-sans:
+    "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  --bg-color: #fafafa;
-  --text-color: #17181a;
-  --text-muted: #6e737b;
-  --border-color: #e2e4e8;
-
-  /* Forest Green Theme Colors */
-  --accent-green: #144622;
-  --accent-green-hover: #0e3318;
-  --footer-bg: #144622;
-  --footer-text: #e8f5e9;
-  --footer-muted: #a3d9a5;
-}
-
-html.dark,
-[data-theme="dark"] {
-  --bg-color: #0a0a0c;
-  --text-color: #f4f4f5;
-  --text-muted: #8f959e;
-  --border-color: #1f2226;
-
-  /* Enhanced contrast green accents for Dark Mode */
-  --accent-green: #34a853;
-  --accent-green-hover: #46c065;
-  --footer-bg: #0a1c10;
-  --footer-text: #f4f4f5;
-  --footer-muted: #7cb382;
+  /* Deep Warm Charcoal & Warm Cream */
+  --bg-color: #111110;
+  --bg-surface: #1a1a18;
+  --bg-surface-hover: #21211e;
+  --text-color: #ededeb;
+  --text-muted: #a3a39d;
+  --text-subtle: #787872;
+  --accent-dot: #c84b31;
+  --border-color: rgba(237, 237, 235, 0.12);
+  --border-hover: rgba(237, 237, 235, 0.28);
 }
 
 @layer base {
+  html {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+  }
+
   body,
   #root {
     margin: 0;
     padding: 0;
     width: 100%;
     min-height: 100vh;
-    background: var(--bg-color);
+    background-color: var(--bg-color);
     color: var(--text-color);
-    font-family: var(--font-body);
-    font-size: 16px;
+    font-family: var(--font-sans);
+    font-size: 17px;
     line-height: 1.7;
-    transition:
-      background-color 0.2s ease,
-      color 0.2s ease;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-}
 
-/* Force heading font family on elements and classes */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-.editorial-heading {
-  font-family: var(--font-heading) !important;
-  letter-spacing: -0.01em;
-}
-
-.text-green-accent {
-  color: var(--accent-green);
-}
-
-.bg-green-footer {
-  background-color: var(--footer-bg);
-  color: var(--footer-text);
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
+  ::selection {
+    background-color: #ededeb;
+    color: #111110;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.25s ease-out forwards;
 }

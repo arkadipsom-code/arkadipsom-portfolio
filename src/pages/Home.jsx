@@ -5,11 +5,11 @@ import projectsData from '../data/projects.json';
 export default function Home({ onNavigate, onSelectWriting }) {
   const featuredProjects = projectsData.slice(0, 3);
   const spotlight = {
+  label: 'Latest · Dec 2026', // or just 'Latest' / 'Just out'
   title: 'Diljit came to Salt Lake Stadium. I logged the traffic jam.',
   description:
     'A four-hour rush job with the TomTom API turned into 16 hours of live Kolkata traffic data. What moved, what froze and where my own setup broke.',
-  ctaLabel: 'Read full',
-  // 'writing' | 'route' | 'external'
+  ctaLabel: 'Check it out',
   type: 'writing',
   target: 'vybk-stadium-concert-traffic-study',
 };
@@ -118,23 +118,30 @@ const handleSpotlightClick = () => {
 
       {/* Featured Proposal / Research Highlight */}
       {/* Latest Highlight Card */}
-   <section className="w-full rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-     <div className="space-y-2 max-w-2xl">
-       <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-[var(--text-color)]">
-         {spotlight.title}
-       </h3>
-       <p className="text-[15px] sm:text-base text-[var(--text-muted)] leading-relaxed">
-         {spotlight.description}
-       </p>
-     </div>
+    <section className="w-full rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div className="space-y-2.5 max-w-2xl">
+          {spotlight.label && (
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--text-muted)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-dot)]" />
+              <span>{spotlight.label}</span>
+            </div>
+          )}
 
-     <button
-       onClick={handleSpotlightClick}
-       className="text-[15px] font-medium text-[var(--text-color)] hover:opacity-80 inline-flex items-center gap-1.5 shrink-0 w-fit cursor-pointer"
-     >
-       {spotlight.ctaLabel} <ArrowRight size={16} strokeWidth={1.75} />
-     </button>
-   </section>
+          <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-[var(--text-color)]">
+            {spotlight.title}
+          </h3>
+          <p className="text-[15px] sm:text-base text-[var(--text-muted)] leading-relaxed">
+            {spotlight.description}
+          </p>
+        </div>
+
+        <button
+          onClick={handleSpotlightClick}
+          className="text-[15px] font-medium text-[var(--text-color)] hover:opacity-80 inline-flex items-center gap-1.5 shrink-0 w-fit cursor-pointer"
+        >
+          {spotlight.ctaLabel} <ArrowRight size={16} strokeWidth={1.75} />
+        </button>
+      </section>
 
       {/* Selected Work Index */}
       <section className="w-full space-y-5">

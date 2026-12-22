@@ -181,11 +181,11 @@ export const writings = [
     content: [
       {
         type: "paragraph",
-        text: "My professor called me on the morning of December 19, 2026. He asked me to measure live traffic around Salt Lake Stadium for the Diljit Dosanjh concert happening later the same day. Police restrictions were set to begin at 3:00 PM. I had four hours to read the traffic advisories, pick the right roads, fix my Python logger and start recording a clean baseline before crowds reached Kolkata.",
+        text: "On the morning of December 19, 2026, I got a call from my professor, Nandan Maiti. He told me that he had a great idea. Ahead of Diljit Dosanjh’s Aura tour stop in Kolkata, he wanted me to monitor live traffic around the Vivekananda Yuba Bharati Krirangan (Salt Lake Stadium). As I was already working on a similar project, I knew the drill. So, I agreed. Then first I searched for the latest traffic advisories. Police were restricting traffic from 3:00 PM for the Diljit Dosanjh concert to be held at the stadium. I had nearly 2 hours to learn traffic advisories, pick roads of interest, write a Python logger and record a baseline before the traffic to Kolkata reached its peak.",
       },
       {
         type: "paragraph",
-        text: "You plan clean experiments in classrooms. Real city events give you zero setup time. I wanted one clear dataset from the first baseline hour at 11:28 AM until the final cab cleared at 3:28 AM the next morning.",
+        text: "My objective was to record a complete dataset from the first baseline hour starting 11:28 AM to the last cab departing at 3:28 AM the following day. I wanted to capture the entire traffic lifecycle of a live event, from pre-event baseline to post-event recovery. I also wanted to see how police curbs affected congestion across the 5 km network around the stadium.",
       },
       {
         type: "heading",
@@ -193,11 +193,11 @@ export const writings = [
       },
       {
         type: "paragraph",
-        text: "Before touching a single line of code, I mapped the concert schedule and the Kolkata Police and Bidhannagar Police orders for December 19. Gates at Vivekananda Yuba Bharati Krirangan opened at 3:00 PM. The main act was scheduled around 7:30 PM. Return dispersal ran from 10:00 PM to 11:35 PM, backed by extra late-night Metro trains on the Green and Blue lines.",
+        text: "I planned according to the schedule of the concert and checked the orders of Kolkata Police and Bidhannagar Police of 19th December. Gates of Vivekananda Yuba Bharati Krirangan were scheduled to open at 3:00 PM. The concert was scheduled to start at 7:30 PM. From 10:00 PM to 11:35 PM people were expected to leave the concert venue, and for their transport Metro trains of the Green Line and Blue Line were arranged.",
       },
       {
         type: "paragraph",
-        text: "Police imposed traffic rules from 3:00 PM to 11:00 PM. Officers discouraged private cars and enforced towing in no-parking zones near the venue. Airport-bound vehicles had to take Chingrighata Flyover. City-bound vehicles from HUDCO Crossing shifted onto CIT Road, Kankurgachi and Maniktala Main Road. Traffic heading toward EM Bypass was told to skip Narkeldanga Main Road and use Phoolbagan CIT Road and Beliaghata Main Road instead.",
+        text: "Police would divert traffic between 3:00 PM and 11:00 PM. Private vehicles were restricted from the venue and vehicles parked in prohibited areas were towed. Traffic for the airport had to take Chingrighata flyover. Other vehicles leaving Kolkata had to take CIT Road, Kankurgachi or Maniktala Main Road from HUDCO Crossing. Traffic on EM Bypass had to avoid Narkeldanga Main Road and use Phoolbagan CIT Road or Beliaghata Main Road.",
       },
       {
         type: "heading",
@@ -205,47 +205,47 @@ export const writings = [
       },
       {
         type: "paragraph",
-        text: "My first worry was obvious. If police close the main roads around the stadium, how do you collect real congestion data? The answer is simple. You treat the road closures as the experiment itself. When police block one street, cars do not vanish. Drivers move onto alternate roads and create spillover jams elsewhere.",
+        text: "The first, obvious thought was, how would I capture traffic congestion if police closed the streets? Well, closures can actually be used to measure congestion on alternate routes. If a street is closed, drivers take other roads to get to their destination, which increases traffic on those roads.",
       },
       {
         type: "paragraph",
-        text: "To capture both the empty restricted zone and the crowded spillover routes inside a 5 km radius, I built a 3-ring corridor setup across 10 nodes:",
+        text: "For this study, I used a 3-ring corridor approach to capture the closed off areas as well as surrounding areas (within 5 km):",
       },
       {
         type: "paragraph",
-        text: "Ring 1 covered the 0 to 1 km stadium perimeter. Node 0 sat on VYBK Stadium EM Bypass frontage. Node 1 sat at Salt Lake Stadium Metro near Kadapara.",
+        text: "Ring 1 (0 to 1 km radius): Node 0 on EM Bypass (in front of VYBK Stadium), Node 1 near Salt Lake Stadium Metro (Kadapara).",
       },
       {
         type: "paragraph",
-        text: "Ring 2 covered the 1 to 3.5 km police diversion belt. Node 2 tracked Chingrighata Flyover. Node 3 tracked Narkeldanga Main Road, the avoid zone. Node 4 tracked Phoolbagan CIT Road. Node 5 tracked Beliaghata Main Road.",
+        text: "Ring 2 (1 to 3.5 km radius): Node 2 on Chingrighata Flyover, Node 3 on Narkeldanga Main Road (avoid route), Node 4 on Phoolbagan CIT Road, Node 5 on Beliaghata Main Road.",
       },
       {
         type: "paragraph",
-        text: "Ring 3 covered the 3.5 to 5 km outer funnel. Node 6 tracked Ultadanga HUDCO Crossing. Node 7 tracked Kankurgachi CIT Road. Node 8 tracked Maniktala Main Road. Node 9 tracked Salt Lake Sector V College More.",
+        text: "Ring 3 (3.5 to 5 km radius): Node 6 on Ultadanga HUDCO Crossing, Node 7 on Kankurgachi CIT Road, Node 8 on Maniktala Main Road, Node 9 on Sector V, College More, Salt Lake.",
       },
       {
         type: "heading",
-        text: "Adapting the TomTom Logger Under Time Pressure",
+        text: "Adapting the TomTom Logger Under Time Constraints",
       },
       {
         type: "paragraph",
-        text: "I already had a working Python logger built earlier for Central Kolkata traffic using the TomTom Traffic Flow API. That older script polled 8 nodes every 15 minutes over five days.",
+        text: "Earlier, I created a python logger to monitor the traffic in Central Kolkata areas, utilizing the TomTom Traffic Flow API. It monitored 8 nodes on a 15 minute interval over 5 days.",
       },
       {
         type: "paragraph",
-        text: "A 15-minute gap fails during a concert exit. When tens of thousands of fans walk out at 10:00 PM, a 90-minute exit window gives you only six snapshots. You miss the exact minute the jam peaks. I switched the polling interval to 5 minutes across 16 hours. Ten nodes every five minutes meant 1,920 total API calls. My existing TomTom Evaluation key allows 2,500 calls per day, so I did not need a new key. I paused my Central Kolkata script to keep the quota safe.",
+        text: "A 15 minute polling interval, as used previously, is not sufficient. Thousands of people will exit the venue together at 10 PM . With a polling interval of 15 minutes, during that peak 1.5 hours of traffic after the concert, only 6 observations can be recorded. To capture more data I reduced the polling interval to 5 minutes. Over 16 hours 10 nodes polled every 5 minutes result in 1920 queries. Since the maximum allowed daily queries on my evaluation key for TomTom is 2500, I was able to complete the entire experiment with a single key without exceeding the limit.",
       },
       {
         type: "paragraph",
-        text: "I also weighed CSV against JSONL for saving the output. CSV opens fast in Excel, but TomTom returns a variable list of latitude and longitude points for every road segment. Saving to JSONL kept every coordinate intact and protected the file with fsync after each cycle. A sudden power cut would drop at most one trailing line instead of shifting every CSV column.",
+        text: "I also debated between using CSV and JSONL format to output my log data. While CSV files are more convenient to work with in Excel, TomTom provides variable numbers of latitude and longitude coordinates for each road segment. Use of JSONL is more appropriate for saving these points. If the system crashes, only one coordinate point is lost.",
       },
       {
         type: "paragraph",
-        text: "I added automated event phase tags right inside the logger so every row knew its exact window: pre_peak_baseline before 2:30 PM, restriction_ramp_up from 2:30 to 3:00 PM, arrival_ingress_surge from 3:00 to 7:30 PM, concert_in_progress from 7:30 to 10:00 PM, egress_dispersal_spike from 10:00 to 11:35 PM and post_event_recovery after 11:35 PM.",
+        text: "I added automated event phase tags to indicate what part of the event each logged row represents, including: pre_peak_baseline (prior to 2:30 PM), restriction_ramp_up (2:30 PM to 3:00 PM), arrival_ingress_surge (3:00 PM to 7:30 PM), concert_in_progress (7:30 PM to 10:00 PM), egress_dispersal_spike (10:00 PM to 11:35 PM) and post_event_recovery (11:35 PM onward).",
       },
       {
         type: "paragraph",
-        text: "The script went live at 11:28 AM. Over the next 16 hours, the logger completed 192 cycles with a 100 percent success rate. All 1,920 node readings came back valid with zero dropped cycles.",
+        text: "I ran the script at 11:28 AM and in the next 16 hours the logger recorded 192 times with 100% success. In each cycle 1920 node reads were successful.",
       },
       {
         type: "image",
@@ -259,19 +259,19 @@ export const writings = [
       },
       {
         type: "paragraph",
-        text: "I measured traffic using a Congestion Index from 0 for free flow to 1 for standstill. When I flattened the JSONL file into CSV and plotted all three rings, the concert split the night into two completely different traffic shapes.",
+        text: "I quantified traffic using a Congestion Index ranging from 0 (free-flow) to 1 (at capacity/congested). Plotting the three rings in a CSV file, generated from the raw JSONL file, showed the distinct traffic patterns on either side of the concert timing.",
       },
       {
         type: "paragraph",
-        text: "During the arrival surge from 3:00 PM to 7:30 PM, all three rings climbed together. Ring 1 jumped from a 0.148 baseline to 0.512. Ring 2 rose from 0.106 to 0.279. Ring 3 rose from 0.065 to 0.236. Every outer corridor and diversion route reached its worst slowdown during this incoming wave, between 6:08 PM and 7:43 PM.",
+        text: "Between 3:00 PM and 7:30 PM, traffic on all three rings increased. On Ring 1, the Congestion Index rose from 0.148 to 0.512. On Ring 2, it rose from 0.106 to 0.279 and on Ring 3 from 0.065 to 0.236. The maximum delay on outer roads occurred between 6:08 PM and 7:43 PM.",
       },
       {
         type: "paragraph",
-        text: "Once fans passed the security gates between 7:30 PM and 10:00 PM, pressure eased across every ring. Ring 1 dropped from 0.512 down to 0.338. At 7:33 PM, TomTom flipped its live road closure flag on Phoolbagan CIT Road. Those closure flags stayed active until 3:23 AM, recording 95 total closure readings.",
+        text: "After people entered the concert venue between 7:30 PM and 10:00 PM, traffic on Ring 1 decreased to 0.338. At 7:33 PM, the TomTom API indicated that Phoolbagan CIT Road was closed by the police. This remained in effect until 3:23 AM, with 95 updates to that effect.",
       },
       {
         type: "paragraph",
-        text: "Then came the surprise at 10:00 PM. During the egress window from 10:00 PM to 11:35 PM, the network split apart. Ring 2 fell to 0.035 and Ring 3 fell to 0.049, close to empty midnight roads. At the exact same time, Ring 1 spiked to its highest average of the entire study at 0.534.",
+        text: "Then came the surprise at 10:00 PM. During the egress period from 10:00 PM to 11:35 PM, the network split apart. Ring 2 fell to 0.035 and Ring 3 fell to 0.049, close to empty midnight roads. At the exact same time, Ring 1 spiked to its highest average of the entire study at 0.534.",
       },
       {
         type: "image",
@@ -285,39 +285,39 @@ export const writings = [
       },
       {
         type: "paragraph",
-        text: "Salt Lake Stadium Metro at Kadapara recorded the worst reading of the entire night. Speed dropped to 5.0 km/h with a 0.792 Congestion Index at 10:28 PM. VYBK Stadium EM Bypass frontage hit 8.0 km/h and 0.742 CI ten minutes earlier at 10:18 PM. Crowds heading toward late-night Metro trains and cab pickup points trapped congestion right against the stadium gates.",
+        text: "The absolute worst reading of the night was recorded at Salt Lake Stadium Metro at Kadapara. At 10:28 PM, the speed recorded was 5.0 km/h with Congestion Index of 0.792. Prior to this, at 10:18 PM, speed was recorded as 8.0 km/h with Congestion Index of 0.742 on VYBK Stadium EM Bypass frontage. These values were high as the crowd exiting the venue tried to take Metro or cabs parked on the street.",
       },
       {
         type: "paragraph",
-        text: "Outside Ring 1, every single corridor hit its peak during arrival rather than exit. Maniktala Main Road and Narkeldanga Main Road dropped to 10.0 km/h at 6:53 PM. Salt Lake Sector V College More fell to 9.0 km/h at 7:28 PM. Phoolbagan CIT Road fell to 9.0 km/h at 7:43 PM. Beliaghata Main Road hit 12.0 km/h at 7:23 PM. Ultadanga HUDCO Crossing dipped to 23.0 km/h at 6:28 PM while Chingrighata Flyover and Kankurgachi CIT Road dropped to 15.0 km/h at 6:08 PM.",
+        text: "Aside from Ring 1, maximum levels of congestion were observed during arrival. At 6:53 PM, speeds on Maniktala Main Road and Narkeldanga Main Road was recorded as 10.0 km/h. At 7:28 PM, speed on Salt Lake Sector V College More was 9.0 km/h. At 7:43 PM, speed on Phoolbagan CIT Road was 9.0 km/h. At 7:23 PM speed on Beliaghata Main Road was 12.0 km/h. At 6:28 PM speed on Ultadanga HUDCO Crossing was 23.0 km/h. At 6:08 PM speeds on Chingrighata Flyover and Kankurgachi CIT Road were 15.0 km/h.",
       },
       {
         type: "heading",
-        text: "Where Our Setup Failed",
+        text: "Where My Setup Failed",
       },
       {
         type: "paragraph",
-        text: "Building a logger in four hours leaves small flaws behind. When I audited the output CSV, I spotted two duplicate pairs in the speed tables.",
+        text: "Given only two hours to build a logger, there are bound to be bugs. In the output CSV file, I noticed that there were duplicated rows of data in the speed tables.",
       },
       {
         type: "paragraph",
-        text: "Maniktala Main Road and Narkeldanga Main Road returned identical speeds and identical peak timestamps at every cycle. Chingrighata Flyover and Kankurgachi CIT Road did the same thing. At TomTom Flow Segment zoom level 10, nearby latitude and longitude points snap to the same macro road segment. Instead of 10 distinct roads, we captured 8 unique road segments.",
+        text: "Maniktala Main Road & Narkeldanga Main Road and Chingrighata Flyover & Kankurgachi CIT Road had identical speeds with identical peak times. I think the reason is that at TomTom Flow Segment zoom level 10, neighboring latitude/longitude coordinates are mapped to the same highway. This resulted in data for only 8 unique road segments, rather than 10.",
       },
       {
         type: "paragraph",
-        text: "Next time, switching to a tighter zoom level or spacing query points farther apart fixes this snapping issue before logging begins. Checking the first two cycles live right after launch catches duplicate responses within ten minutes.",
+        text: "To solve this, I should have decreased the zoom level or increased the spacing between query points. If I had checked the output of the first couple runs, I would have caught these duplicates.",
       },
       {
         type: "heading",
-        text: "What You Take From This Run",
+        text: "What I Learned From This Run",
       },
       {
         type: "paragraph",
-        text: "You do not need a separate control weekend to start learning from a live event. Starting the logger three and a half hours before police curbs gave us a workable same-day baseline from 11:28 AM to 2:30 PM. Running the exact same script on a normal Saturday gives the final delta across every ring.",
+        text: "You don’t need weeks of preparation to begin learning from a live event. Because police didn’t place curbs until 3:00 PM, I was able to run our logger almost 3.5 hours before the event, giving me a good baseline for that day (from 11:28 AM to 2:30 PM). Running that same script on a normal Saturday will give you the baseline delta for the other rings.",
       },
       {
         type: "paragraph",
-        text: "The bigger lesson sits right inside the charts. Police diversions spread arrival traffic across the 5 km network and kept outer corridors moving. Post-concert exit behaves like a tight perimeter jam around Metro exits and pickup lanes. Good field data captures what moved, what froze and where your own tools hit their limits.",
+        text: "The bigger lesson sits right inside the charts. Police diversions on traffic coming in, spread arrival traffic across the 5 km loop, thus freeing up the outer loops of traffic. After the event, egress creates a tight perimeter traffic backup around public transit drop offs. In order to understand the effectiveness of any plan you implement you must understand both free flowing traffic as well as congested traffic.",
       },
     ],
   },

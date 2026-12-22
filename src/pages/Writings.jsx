@@ -10,7 +10,7 @@ export default function Writings({ onSelectWriting }) {
       </h1>
 
       <div className="border-t border-[var(--border-color)] divide-y divide-[var(--border-color)]">
-        {writings.map((item) => (
+        {[...writings].reverse().map((item) => (
           <article key={item.slug} className="py-6 sm:py-7 space-y-2.5">
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5">
               <button

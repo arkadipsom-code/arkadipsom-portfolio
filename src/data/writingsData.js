@@ -172,8 +172,7 @@ export const writings = [
   },
   {
     slug: "vybk-stadium-concert-traffic-study",
-    title:
-      "A Morning Phone Call, Four Hours to Build and 16 Hours of Salt Lake Stadium Traffic",
+    title: "Diljit came to Salt Lake Stadium. I logged the traffic jam.",
     description:
       "How I built a 3-ring live traffic logger with the TomTom API in four hours for the Diljit Dosanjh concert at Salt Lake Stadium, what broke in the data and what the numbers showed.",
     date: "December 2026",

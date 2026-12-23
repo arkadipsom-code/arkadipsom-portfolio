@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Analytics } from '@vercel/analytics/react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import Home from './pages/Home';
 import Projects from './pages/Projects';
 import Experiences from './pages/Experiences';
@@ -25,10 +25,12 @@ export default function App() {
   };
 
   const [routeState, setRouteState] = useState(getInitialRouteState);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handlePopState = () => {
       setRouteState(getInitialRouteState());
+      setMobileMenuOpen(false);
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -36,6 +38,7 @@ export default function App() {
 
   const handleTabChange = (tabId) => {
     setRouteState({ tab: tabId, slug: null });
+    setMobileMenuOpen(false);
     const targetPath = tabId === 'home' ? '/' : `/${tabId}`;
     window.history.pushState({ tab: tabId }, '', targetPath);
     window.scrollTo(0, 0);
@@ -43,6 +46,7 @@ export default function App() {
 
   const handleSelectWriting = (slug) => {
     setRouteState({ tab: 'writing-detail', slug });
+    setMobileMenuOpen(false);
     window.history.pushState({ tab: 'writing-detail', slug }, '', `/writings/${slug}`);
     window.scrollTo(0, 0);
   };
@@ -79,7 +83,12 @@ export default function App() {
       case 'contact':
         return <Contact />;
       default:
-        return <Home onNavigate={handleTabChange} />;
+        return (
+          <Home
+            onNavigate={handleTabChange}
+            onSelectWriting={handleSelectWriting}
+          />
+        );
     }
   };
 
@@ -87,9 +96,9 @@ export default function App() {
     <div className="min-h-screen flex flex-col justify-between w-full bg-[var(--bg-color)] text-[var(--text-color)]">
       <Analytics />
 
-      {/* Full-Width Header with Inset Underline */}
+      {/* Full-Width Header with Inset Underline & Mobile Hamburger */}
       <header className="w-full px-6 sm:px-10 lg:px-14">
-        <div className="w-full py-5 sm:py-6 border-b border-[var(--border-color)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="w-full py-5 sm:py-6 border-b border-[var(--border-color)] flex items-center justify-between gap-4">
           <button
             onClick={() => handleTabChange('home')}
             className="text-left text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-color)] hover:opacity-80 cursor-pointer w-fit"
@@ -100,7 +109,8 @@ export default function App() {
             <span className="text-[var(--accent-dot)]">.</span>
           </button>
 
-          <nav className="flex flex-wrap items-center gap-x-6 gap-y-2 sm:gap-x-8 text-[15px] sm:text-base">
+          {/* Desktop Navigation */}
+          <nav className="hidden sm:flex items-center gap-x-8 text-base">
             {navItems.map((item) => {
               const isActive =
                 routeState.tab === item.id ||
@@ -121,10 +131,44 @@ export default function App() {
               );
             })}
           </nav>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="sm:hidden p-1.5 -mr-1.5 text-[var(--text-color)] hover:opacity-80 cursor-pointer"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X size={22} strokeWidth={1.75} /> : <Menu size={22} strokeWidth={1.75} />}
+          </button>
         </div>
+
+        {/* Mobile Dropdown Menu */}
+        {mobileMenuOpen && (
+          <nav className="sm:hidden border-b border-[var(--border-color)] py-3 flex flex-col divide-y divide-[var(--border-color)]">
+            {navItems.map((item) => {
+              const isActive =
+                routeState.tab === item.id ||
+                (item.id === 'writings' && routeState.tab === 'writing-detail');
+
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => handleTabChange(item.id)}
+                  className={`py-3 text-left text-base cursor-pointer ${
+                    isActive
+                      ? 'text-[var(--text-color)] font-medium'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text-color)]'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
+        )}
       </header>
 
-      {/* Main Content */}
       {/* Main Content */}
       <main className="w-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-14 pt-12 sm:pt-16 pb-24 flex-1">
         {renderContent()}

@@ -1,29 +1,58 @@
 [
   {
-    "id": "iit-kgp",
+    "id": 1,
+    "slug": "iit-kharagpur-traffic-research",
     "company": "Indian Institute of Technology, Kharagpur",
     "role": "Winter Research Intern",
     "period": "Dec 2026",
     "location": "Kharagpur, West Bengal",
-    "url": "https://www.iitkgp.ac.in",
-    "description": "Got selected for a winter research internship under Prof. Nandan Maiti, focusing on transportation infrastructure and data-driven engineering optimization."
+    "url": "https://www.iitkgp.ac.in/",
+    "description": "Researching urban traffic congestion in Central Kolkata under Prof. Nandan Maiti using live traffic data and machine learning models.",
+    "problem": "City traffic in Central Kolkata swings sharply by time of day and events, making it hard to tell which roads slow down first and which alternate routes absorb the spillover.",
+    "action": "Working under Prof. Nandan Maiti to collect live road data using the TomTom Traffic Flow API and build forecasting pipelines in Python. Testing how neural network models (STGCN, DCRNN and Graph WaveNet) compare against standard tabular baselines.",
+    "impact": [
+      "Built a live data logger that captured 1,920 readings over 16 hours during the Salt Lake Stadium concert with a 100% API success rate across 8 unique road segments.",
+      "Central Kolkata modeling and error benchmarking are currently in progress; final numbers will be added once the runs are complete.",
+      "Drafting a conference research paper based on the findings to submit for review."
+    ],
+    "relatedWriting": {
+      "slug": "vybk-stadium-concert-traffic-study",
+      "label": "Read the Salt Lake Stadium concert traffic study"
+    }
   },
   {
-    "id": "gssoc",
-    "company": "GirlScript Summer of Code",
-    "role": "Open Source Contributor",
-    "period": "May 2026 – Jul 2026",
-    "location": "Remote",
-    "url": "https://gssoc.girlscript.tech",
-    "description": "Got selected as an open-source contributor for the 2026 session of GirlScript Summer of Code."
-  },
-  {
-    "id": "ultratech",
+    "id": 2,
+    "slug": "ultratech-bis-audit",
     "company": "UltraTech Cement Plant, Dankuni",
     "role": "Industrial Case Study & Quality Compliance Auditor",
     "period": "Apr 2026",
     "location": "Dankuni, West Bengal",
-    "url": "https://www.ultratechcement.com",
-    "description": "Led a nationally selected 3-member team auditing quality compliance at UltraTech Cement Dankuni plant against IS 269, IS 1489, and IS 455; identified 1 critical process deviation, mapped 5 advanced quality benchmarks, and authored a comprehensive report presenting 10 compliance gaps and 15 actionable modernization recommendations to BIS Kolkata leadership."
+    "url": "https://www.ultratechcement.com/",
+    "description": "Led a 3-member team auditing cement plant quality compliance against IS 269, IS 1489 and IS 455, reporting findings to BIS Kolkata leadership.",
+    "problem": "Large cement plants must keep strict quality control across multiple cement grades (OPC, PPC and PSC) while balancing day-to-day plant operations.",
+    "action": "Led a nationally selected 3-member team to inspect plant practices at UltraTech Dankuni against Indian Standards IS 269, IS 1489 and IS 455, comparing ground operations with benchmark quality criteria.",
+    "impact": [
+      "Identified 1 critical process deviation during the plant audit.",
+      "Mapped 5 quality benchmarks across OPC, PPC and PSC standards.",
+      "Delivered a structured report to BIS Kolkata leadership detailing 10 compliance gaps and 15 practical modernization recommendations."
+    ],
+    "relatedWriting": null
+  },
+  {
+    "id": 3,
+    "slug": "gssoc-2026",
+    "company": "GirlScript Summer of Code",
+    "role": "Open Source Contributor (Selected)",
+    "period": "May 2026 – Jul 2026",
+    "location": "Remote",
+    "url": "https://gssoc.girlscript.tech/",
+    "description": "Selected as a contributor for the 2026 session of GirlScript Summer of Code.",
+    "problem": "Gaining exposure to how real open-source teams organize codebases, issues and reviews across distributed contributors.",
+    "action": "Applied and was selected for the 2026 contributor cohort of GirlScript Summer of Code.",
+    "impact": [
+      "Selected for the GSSoC 2026 contributor program.",
+      "Did not merge code contributions during this cycle; keeping this record transparent and focused on verified work."
+    ],
+    "relatedWriting": null
   }
 ]

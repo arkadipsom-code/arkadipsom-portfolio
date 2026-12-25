@@ -4,6 +4,7 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 import Home from './pages/Home';
 import Projects from './pages/Projects';
 import Experiences from './pages/Experiences';
+import ExperienceDetail from './pages/ExperienceDetail';
 import Writings from './pages/Writings';
 import WritingDetail from './pages/WritingDetail';
 import Contact from './pages/Contact';
@@ -15,6 +16,9 @@ export default function App() {
 
     if (segments[0] === 'writings' && segments[1]) {
       return { tab: 'writing-detail', slug: segments[1] };
+    }
+    if (segments[0] === 'experiences' && segments[1]) {
+      return { tab: 'experience-detail', slug: segments[1] };
     }
     if (segments[0] === 'writings') return { tab: 'writings', slug: null };
     if (segments[0] === 'projects') return { tab: 'projects', slug: null };
@@ -51,6 +55,13 @@ export default function App() {
     window.scrollTo(0, 0);
   };
 
+  const handleSelectExperience = (slug) => {
+    setRouteState({ tab: 'experience-detail', slug });
+    setMobileMenuOpen(false);
+    window.history.pushState({ tab: 'experience-detail', slug }, '', `/experiences/${slug}`);
+    window.scrollTo(0, 0);
+  };
+
   const navItems = [
     { id: 'projects', label: 'Projects' },
     { id: 'experiences', label: 'Experiences' },
@@ -65,12 +76,21 @@ export default function App() {
           <Home
             onNavigate={handleTabChange}
             onSelectWriting={handleSelectWriting}
+            onSelectExperience={handleSelectExperience}
           />
         );
       case 'projects':
         return <Projects />;
       case 'experiences':
-        return <Experiences />;
+        return <Experiences onSelectExperience={handleSelectExperience} />;
+      case 'experience-detail':
+        return (
+          <ExperienceDetail
+            slug={routeState.slug}
+            onBack={() => handleTabChange('experiences')}
+            onSelectWriting={handleSelectWriting}
+          />
+        );
       case 'writings':
         return <Writings onSelectWriting={handleSelectWriting} />;
       case 'writing-detail':
@@ -87,6 +107,7 @@ export default function App() {
           <Home
             onNavigate={handleTabChange}
             onSelectWriting={handleSelectWriting}
+            onSelectExperience={handleSelectExperience}
           />
         );
     }
@@ -114,7 +135,8 @@ export default function App() {
             {navItems.map((item) => {
               const isActive =
                 routeState.tab === item.id ||
-                (item.id === 'writings' && routeState.tab === 'writing-detail');
+                (item.id === 'writings' && routeState.tab === 'writing-detail') ||
+                (item.id === 'experiences' && routeState.tab === 'experience-detail');
 
               return (
                 <button
@@ -139,7 +161,11 @@ export default function App() {
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X size={22} strokeWidth={1.75} /> : <Menu size={22} strokeWidth={1.75} />}
+            {mobileMenuOpen ? (
+              <X size={22} strokeWidth={1.75} />
+            ) : (
+              <Menu size={22} strokeWidth={1.75} />
+            )}
           </button>
         </div>
 
@@ -149,7 +175,8 @@ export default function App() {
             {navItems.map((item) => {
               const isActive =
                 routeState.tab === item.id ||
-                (item.id === 'writings' && routeState.tab === 'writing-detail');
+                (item.id === 'writings' && routeState.tab === 'writing-detail') ||
+                (item.id === 'experiences' && routeState.tab === 'experience-detail');
 
               return (
                 <button

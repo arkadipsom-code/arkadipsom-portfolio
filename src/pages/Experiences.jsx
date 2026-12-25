@@ -1,8 +1,8 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import experiencesData from '../data/experiences.json';
 
-export default function Experiences() {
+export default function Experiences({ onSelectExperience }) {
   return (
     <div className="w-full space-y-12">
       <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-[var(--text-color)]">
@@ -21,19 +21,12 @@ export default function Experiences() {
 
             <div className="space-y-2.5 max-w-4xl">
               <div className="space-y-1">
-                <a
-                  href={exp.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xl sm:text-[22px] font-medium tracking-tight text-[var(--text-color)] hover:opacity-80 inline-flex items-center gap-1"
+                <button
+                  onClick={() => onSelectExperience(exp.slug)}
+                  className="text-left text-xl sm:text-[22px] font-medium tracking-tight text-[var(--text-color)] hover:opacity-80 inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>{exp.company}</span>
-                  <ArrowUpRight
-                    size={16}
-                    strokeWidth={1.75}
-                    className="text-[var(--text-muted)] shrink-0"
-                  />
-                </a>
+                </button>
                 <div className="text-sm text-[var(--text-muted)]">
                   {exp.role} {exp.location && `· ${exp.location}`}
                 </div>
@@ -42,6 +35,13 @@ export default function Experiences() {
               <p className="text-[15px] sm:text-base text-[var(--text-muted)] leading-relaxed pt-1">
                 {exp.description}
               </p>
+
+              <button
+                onClick={() => onSelectExperience(exp.slug)}
+                className="pt-1 text-sm text-[var(--text-color)] hover:opacity-80 inline-flex items-center gap-1 cursor-pointer"
+              >
+                Read details <ArrowRight size={14} strokeWidth={1.75} />
+              </button>
             </div>
           </article>
         ))}

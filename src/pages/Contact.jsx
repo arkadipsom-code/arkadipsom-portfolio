@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Copy, Check } from 'lucide-react';
+import { ArrowUpRight, Copy, Check, CheckCircle2 } from 'lucide-react';
 
 export default function Contact() {
   const [status, setStatus] = useState('');
@@ -108,66 +108,85 @@ export default function Contact() {
           </div>
         </div>
 
-        {/* Right: Formspree Panel */}
-        <form
-          onSubmit={handleSubmit}
-          className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 sm:p-8 space-y-5"
-        >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div className="space-y-2">
-              <label className="text-sm text-[var(--text-muted)]">Name</label>
-              <input
-                type="text"
-                name="name"
-                required
-                placeholder="Your Name"
-                className="w-full px-4 py-2.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-color)] text-[var(--text-color)] placeholder-[var(--text-subtle)] focus:outline-none focus:border-[var(--border-hover)] text-[15px]"
-              />
+        {/* Right: Formspree Panel or Confirmation View */}
+        {status === 'SUCCESS' ? (
+          <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-8 sm:p-10 flex flex-col justify-center items-start gap-4 min-h-[300px]">
+            <div className="h-10 w-10 rounded-full border border-[var(--border-hover)] bg-[var(--bg-color)] flex items-center justify-center text-[var(--text-color)]">
+              <CheckCircle2 size={20} strokeWidth={1.75} />
             </div>
 
-            <div className="space-y-2">
-              <label className="text-sm text-[var(--text-muted)]">Email</label>
-              <input
-                type="email"
-                name="email"
-                required
-                placeholder="your@email.com"
-                className="w-full px-4 py-2.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-color)] text-[var(--text-color)] placeholder-[var(--text-subtle)] focus:outline-none focus:border-[var(--border-hover)] text-[15px]"
-              />
+            <div className="space-y-1.5">
+              <h2 className="text-2xl font-medium tracking-tight text-[var(--text-color)]">
+                Message received.
+              </h2>
+              <p className="text-[15px] text-[var(--text-muted)] leading-relaxed max-w-md">
+                Thanks for reaching out. I’ll read it and get back to you soon.
+              </p>
             </div>
-          </div>
 
-          <div className="space-y-2">
-            <label className="text-sm text-[var(--text-muted)]">Message</label>
-            <textarea
-              name="message"
-              required
-              rows={4}
-              placeholder="Write your note here..."
-              className="w-full px-4 py-2.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-color)] text-[var(--text-color)] placeholder-[var(--text-subtle)] focus:outline-none focus:border-[var(--border-hover)] resize-none text-[15px]"
-            />
-          </div>
-
-          <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
             <button
-              type="submit"
-              className="px-6 py-2.5 rounded-full bg-[var(--text-color)] text-[#111110] font-medium text-[15px] hover:opacity-90 cursor-pointer w-fit"
+              onClick={() => setStatus('')}
+              className="mt-2 px-5 py-2 rounded-full border border-[var(--border-hover)] bg-[var(--bg-color)] text-sm font-medium text-[var(--text-color)] hover:bg-[var(--bg-surface-hover)] cursor-pointer"
             >
-              Send Message
+              Send another message
             </button>
-
-            {status === 'SUCCESS' && (
-              <p className="text-sm text-[var(--text-color)]">
-                Message sent successfully.
-              </p>
-            )}
-            {status === 'ERROR' && (
-              <p className="text-sm text-[var(--text-muted)]">
-                Something went wrong. Please email directly.
-              </p>
-            )}
           </div>
-        </form>
+        ) : (
+          <form
+            onSubmit={handleSubmit}
+            className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 sm:p-8 space-y-5"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="space-y-2">
+                <label className="text-sm text-[var(--text-muted)]">Name</label>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  placeholder="Your Name"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-color)] text-[var(--text-color)] placeholder-[var(--text-subtle)] focus:outline-none focus:border-[var(--border-hover)] text-[15px]"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm text-[var(--text-muted)]">Email</label>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="your@email.com"
+                  className="w-full px-4 py-2.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-color)] text-[var(--text-color)] placeholder-[var(--text-subtle)] focus:outline-none focus:border-[var(--border-hover)] text-[15px]"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-sm text-[var(--text-muted)]">Message</label>
+              <textarea
+                name="message"
+                required
+                rows={4}
+                placeholder="Write your note here..."
+                className="w-full px-4 py-2.5 rounded-xl border border-[var(--border-color)] bg-[var(--bg-color)] text-[var(--text-color)] placeholder-[var(--text-subtle)] focus:outline-none focus:border-[var(--border-hover)] resize-none text-[15px]"
+              />
+            </div>
+
+            <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
+              <button
+                type="submit"
+                className="px-6 py-2.5 rounded-full bg-[var(--text-color)] text-[#111110] font-medium text-[15px] hover:opacity-90 cursor-pointer w-fit"
+              >
+                Send Message
+              </button>
+
+              {status === 'ERROR' && (
+                <p className="text-sm text-[var(--text-muted)]">
+                  Something went wrong. Please email directly.
+                </p>
+              )}
+            </div>
+          </form>
+        )}
       </div>
     </div>
   );

@@ -174,7 +174,7 @@ export const writings = [
     slug: "vybk-stadium-concert-traffic-study",
     title: "Diljit came to Salt Lake Stadium. I logged the traffic jam.",
     description:
-      "How I built a 3-ring live traffic logger with the TomTom API in four hours for the Diljit Dosanjh concert at Salt Lake Stadium, what broke in the data and what the numbers showed.",
+      "How I built a 3-ring live traffic logger with the TomTom API in two hours for the Diljit Dosanjh concert at Salt Lake Stadium, what broke in the data and what the numbers showed.",
     date: "December 2026",
     readTime: "10 min read",
     tags: ["Traffic Engineering", "Data Collection", "TomTom API", "Kolkata"],

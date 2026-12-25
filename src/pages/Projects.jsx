@@ -36,7 +36,7 @@ export default function Projects() {
         </div>
       </div>
 
-      <div className="divide-y divide-[var(--border-color)] border-b border-[var(--border-color)]">
+      <div className="divide-y divide-[var(--border-color)]">
         {filteredProjects.map((project) => (
           <article key={project.id} className="py-6 sm:py-7 first:pt-0 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5">

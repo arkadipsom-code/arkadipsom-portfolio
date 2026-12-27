@@ -18,7 +18,8 @@
     "relatedWriting": {
       "slug": "vybk-stadium-concert-traffic-study",
       "label": "Read the Salt Lake Stadium concert traffic study"
-    }
+    },
+    "report": null
   },
   {
     "id": 2,
@@ -36,7 +37,14 @@
       "Mapped 5 quality benchmarks across OPC, PPC and PSC standards.",
       "Delivered a structured report to BIS Kolkata leadership detailing 10 compliance gaps and 15 practical modernization recommendations."
     ],
-    "relatedWriting": null
+    "relatedWriting": {
+      "slug": "industrial-audit-ultratech-dankuni",
+      "label": "Read the UltraTech Dankuni audit write-up"
+    },
+    "report": {
+      "label": "Final Case Study Report Submitted to BIS",
+      "url": "/reports/Cement_case_study_report.pdf"
+    }
   },
   {
     "id": 3,
@@ -53,6 +61,7 @@
       "Selected for the GSSoC 2026 contributor program.",
       "Did not merge code contributions during this cycle; keeping this record transparent and focused on verified work."
     ],
-    "relatedWriting": null
+    "relatedWriting": null,
+    "report": null
   }
 ]

@@ -7,6 +7,11 @@ export const writings = [
     date: "March 2026",
     readTime: "8 min read",
     tags: ["Industrial Audit", "Civil Engineering", "Quality Control"],
+    report: {
+      label: "BIS Final Case Study Report",
+      url: "/reports/Cement_case_study_report.pdf",
+      note: "Full submission covering the March 2026 Dankuni plant audit, IS 269, IS 1489 and IS 455 reviews, global comparisons (ASTM, JIS and GOST) and student survey results.",
+    },
     content: [
       {
         type: "paragraph",

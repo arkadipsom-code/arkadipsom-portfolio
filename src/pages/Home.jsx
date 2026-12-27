@@ -1,354 +1,263 @@
-import React, { useState, useEffect } from 'react';
-import { ArrowRight, ArrowUpRight, ChevronRight } from 'lucide-react';
+import React from 'react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import projectsData from '../data/projects.json';
 import experiencesData from '../data/experiences.json';
 
 export default function Home({ onNavigate, onSelectWriting, onSelectExperience }) {
   const featuredProjects = projectsData.slice(0, 3);
-  const featuredExperiences = experiencesData.slice(0, 2);
 
-  const [kolkataTime, setKolkataTime] = useState('');
+  const pinnedExperiences = [
+    experiencesData.find((exp) =>
+      `${exp.company} ${exp.slug}`.toLowerCase().includes('kharagpur')
+    ),
+    experiencesData.find((exp) =>
+      `${exp.company} ${exp.slug}`.toLowerCase().includes('ultratech')
+    ),
+  ].filter(Boolean);
 
-  useEffect(() => {
-    const updateClock = () => {
-      const now = new Date().toLocaleTimeString('en-IN', {
-        timeZone: 'Asia/Kolkata',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: true,
-      });
-      setKolkataTime(now.toUpperCase());
-    };
+  const featuredExperiences =
+    pinnedExperiences.length === 2 ? pinnedExperiences : experiencesData.slice(0, 2);
 
-    updateClock();
-    const timer = setInterval(updateClock, 30000);
-    return () => clearInterval(timer);
-  }, []);
+  const currentMonthYear = new Date().toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric',
+  });
 
-  const impactMetrics = [
+  const nowUpdates = [
     {
-      value: '1,920',
-      label: 'live traffic readings logged',
-      detail: '16 hours during the Salt Lake Stadium concert with 100% API success.',
-      ctaLabel: 'Read study',
-      type: 'writing',
-      target: 'vybk-stadium-concert-traffic-study',
+      label: 'Research',
+      text: 'Wrapping up a winter internship at IIT Kharagpur on Central Kolkata traffic modeling and preparing a paper for a conference.',
     },
     {
-      value: '15',
-      label: 'actionable plant recommendations',
-      detail: 'UltraTech Cement Dankuni audit for BIS Kolkata (10 compliance gaps found).',
-      ctaLabel: 'View case study',
-      type: 'experience',
-      target: 'ultratech-bis-audit',
+      label: 'Studies',
+      text: 'Starting Semester 6 of B.Tech in Civil Engineering at IIEST Shibpur in January 2027.',
     },
     {
-      value: '8',
-      label: 'unique road corridors tracked',
-      detail: 'Central Kolkata traffic modeling under Prof. Nandan Maiti at IIT Kharagpur.',
-      ctaLabel: 'View details',
-      type: 'experience',
-      target: 'iit-kharagpur-traffic-research',
+      label: 'Up Next',
+      text: 'Looking for a two-month Summer 2027 internship in consulting, analytics or infrastructure.',
+    },
+  ];
+
+  const problemSteps = [
+    {
+      step: '01',
+      title: 'Get the ground truth',
+      text: 'Look at what really happens on site first. Numbers on paper often miss the real problem.',
+    },
+    {
+      step: '02',
+      title: 'Strip out the noise',
+      text: 'Most messes come down to two or three causes. Find those first and ignore the rest for now.',
+    },
+    {
+      step: '03',
+      title: 'Hand over something usable',
+      text: 'Share a clear answer, a small tool or a simple note that someone can act on right away.',
     },
   ];
 
   const spotlight = {
-    label: 'Latest · Dec 2026',
+    date: 'December 2026',
     title: 'Diljit came to Salt Lake Stadium. I logged the traffic jam.',
     description:
-      'My professor called four hours before police curbs started. Here is how I adapted a Python logger using the TomTom API, tracked a 5 km radius for 16 straight hours, what the data showed, and where my own setup broke.',
-    ctaLabel: 'Read the study',
-    type: 'writing',
+      'Four hours before police curbs started, I adapted a Python logger to track a 5 km radius for 16 straight hours. Here is what the live data showed and where my own setup broke.',
     target: 'vybk-stadium-concert-traffic-study',
-  };
-
-  const handleItemClick = (item) => {
-    if (item.type === 'writing') {
-      onSelectWriting(item.target);
-    } else if (item.type === 'experience') {
-      onSelectExperience(item.target);
-    } else if (item.type === 'route') {
-      onNavigate(item.target);
-    } else if (item.type === 'external') {
-      window.open(item.target, '_blank', 'noopener,noreferrer');
-    }
   };
 
   return (
     <div className="w-full space-y-20 sm:space-y-24">
-      {/* Intro Section — Balanced 2-Column Editorial Hero */}
-      <section className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
-        {/* Left: Headline + Compact Live Status Card + Action Row */}
-        <div className="lg:col-span-6 flex flex-col justify-between gap-8">
-          <div className="space-y-8">
-            <h1 className="font-geist-serif text-4xl sm:text-5xl xl:text-[90px] font-normal tracking-[-0.025em] leading-[1.06] text-[var(--text-color)]">
-              A decent, employable jack of all trade
-              <span className="text-[var(--accent-dot)]">.</span>
-            </h1>
+      {/* 1. Hero — Sharper Medium Weight Typography */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="lg:col-span-7 space-y-6">
+          <h1 className="text-4xl sm:text-5xl lg:text-[54px] xl:text-[60px] font-medium leading-[1.06] tracking-[-0.04em] text-[var(--text-color)]">
+            A decent, employable jack of all trade. Part time dishwasher, full time thinker.
+          </h1>
 
-            {/* Compact Live Status Card (Kolkata Time + Availability) */}
-            <div className="max-w-md rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="inline-flex items-center gap-2.5 text-sm text-[var(--text-color)]">
-                <span className="h-2 w-2 rounded-full bg-[var(--accent-dot)] shrink-0" />
-                <span>Open to Summer Internship ’27 (17 May - 16 July '27)</span>
-              </div>
+          <p className="text-base sm:text-lg lg:text-[19px] text-[var(--text-muted)] leading-[1.65] max-w-2xl">
+            I study civil engineering, build small tools when I spot a gap and write down what worked along with what broke.
+          </p>
 
-              <div className="text-xs sm:text-[13px] text-[var(--text-subtle)] shrink-0">
-                Kolkata{kolkataTime ? ` · ${kolkataTime} IST` : ''}
-              </div>
-            </div>
-          </div>
+          <div className="flex flex-wrap items-center gap-6 pt-2">
+            <button
+              onClick={() => onNavigate('experiences')}
+              className="px-7 py-3 rounded-full bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-[#FDFFF1] text-[15px] font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
+            >
+              View Experiences <ArrowRight size={16} strokeWidth={2} />
+            </button>
 
-          {/* Action Row Aligned with Bottom of Bio */}
-          <div className="flex flex-wrap items-center gap-6 pt-1">
             <a
               href="/resumes/resume-consultancy-v3.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-7 py-3 text-base font-medium rounded-full bg-[var(--text-color)] text-[#111110] hover:opacity-90 inline-flex items-center gap-2 transition-opacity"
+              className="text-[15px] font-medium text-[var(--text-color)] hover:text-[var(--accent-primary)] inline-flex items-center gap-1 transition-colors"
             >
-              Resume <ArrowUpRight size={17} strokeWidth={1.85} />
+              Resume <ArrowUpRight size={15} strokeWidth={2} />
             </a>
 
-            <div className="flex flex-wrap items-center gap-6 text-base text-[var(--text-muted)]">
-              <a
-                href="mailto:arkadipsom@gmail.com"
-                className="hover:text-[var(--text-color)] transition-colors"
-              >
-                Email
-              </a>
-              <a
-                href="https://linkedin.com/in/arkadip-som"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[var(--text-color)] inline-flex items-center gap-1 transition-colors"
-              >
-                LinkedIn <ArrowUpRight size={16} strokeWidth={1.75} />
-              </a>
-              <a
-                href="https://github.com/arkadipsom-code"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-[var(--text-color)] inline-flex items-center gap-1 transition-colors"
-              >
-                GitHub <ArrowUpRight size={16} strokeWidth={1.75} />
-              </a>
-            </div>
+            <a
+              href="mailto:arkadipsom@gmail.com"
+              className="text-[15px] font-medium text-[var(--text-muted)] hover:text-[var(--accent-primary)] transition-colors"
+            >
+              Email
+            </a>
           </div>
         </div>
 
-        {/* Right: Intro Bio */}
-        <div className="lg:col-span-6 space-y-5 text-base sm:text-[17px] text-[var(--text-muted)] leading-[1.78] lg:pt-2">
-          <p>
-            Hi, I’m Arkadip, a pre-final year Civil Engineering student at{' '}
-            <a
-              href="https://www.iiests.ac.in/en"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[var(--text-color)] underline underline-offset-4 decoration-[var(--border-hover)] hover:decoration-[var(--text-color)]"
-            >
-              IIEST Shibpur
-            </a>
-            . At the core, I like solving hard, messy problems that do not have an obvious answer,
-            breaking them down into plain parts, and building solutions that actually hold up in
-            the real world. Even though my degree is in civil engineering, most of my day-to-day
-            work is in code, machine learning and data.
-          </p>
+        {/* Right: Auto-Dated "What's Underway" Card */}
+        <aside className="lg:col-span-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-color)] p-6 sm:p-7 space-y-4">
+          <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent-rust)]">
+              What’s Underway
+            </span>
+            <span className="text-xs font-medium text-[var(--text-subtle)]">
+              {currentMonthYear}
+            </span>
+          </div>
 
-          <p>
-            Right now, I’m interning at IIT Kharagpur under Prof. Nandan Maiti, writing Python and
-            testing neural network models on live Kolkata traffic data to understand how city jams
-            build up and spread. Earlier, I led a 3-member team auditing quality standards at the
-            UltraTech Cement plant in Dankuni for BIS Kolkata, where we mapped 5 benchmarks, found
-            10 compliance gaps and handed over 15 practical recommendations.
-          </p>
+          <div className="divide-y divide-[var(--border-color)]">
+            {nowUpdates.map((item) => (
+              <div key={item.label} className="py-3 first:pt-0 last:pb-0 space-y-1">
+                <div className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-color)]">
+                  {item.label}
+                </div>
+                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                  {item.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </aside>
+      </section>
 
+      {/* 2. About Section — Simple Plain English */}
+      <section className="border-t border-[var(--border-color)] pt-14 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-start">
+        <div className="md:col-span-4 space-y-2">
+          <div className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent-rust)]">
+            About
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-[var(--text-color)]">
+            A quick introduction
+          </h2>
+        </div>
+
+        <div className="md:col-span-8 space-y-4 text-[15px] sm:text-base lg:text-[17px] text-[var(--text-muted)] leading-[1.75] max-w-3xl">
           <p>
-            I keep things honest and straightforward on this site. You can read the full problem,
-            work and numbers for each role under{' '}
-            <button
-              onClick={() => onNavigate('experiences')}
-              className="text-[var(--text-color)] underline underline-offset-4 decoration-[var(--border-hover)] hover:decoration-[var(--text-color)] cursor-pointer"
-            >
-              experiences
-            </button>
-            , see the tools and models I have built under{' '}
-            <button
-              onClick={() => onNavigate('projects')}
-              className="text-[var(--text-color)] underline underline-offset-4 decoration-[var(--border-hover)] hover:decoration-[var(--text-color)] cursor-pointer"
-            >
-              projects
-            </button>
-            , or read the occasional breakdown in{' '}
-            <button
-              onClick={() => onNavigate('writings')}
-              className="text-[var(--text-color)] underline underline-offset-4 decoration-[var(--border-hover)] hover:decoration-[var(--text-color)] cursor-pointer"
-            >
-              writings
-            </button>
-            .
+            Hi, I am Arkadip, a third-year Civil Engineering student at IIEST Shibpur. Alongside coursework, I work with Python, data and simple web tools. So far that has meant auditing cement quality at a factory and studying traffic jams across Kolkata.
+          </p>
+          <p>
+            I want to start my career in consulting or analyst roles where clear thinking solves real business problems. Down the line, I plan to deepen my business foundation and eventually build something of my own.
           </p>
         </div>
       </section>
 
-      {/* Selected Impact — Aligned 3-Column Accent Numbers */}
-      <section className="w-full space-y-10 border-t border-[var(--border-color)] pt-14">
-        <h2 className="font-sans text-center text-xs font-medium tracking-[0.16em] uppercase text-[var(--text-subtle)]">
-          Selected Impact
+      {/* 3. How I Work Through a Problem */}
+      <section className="space-y-8 border-t border-[var(--border-color)] pt-14">
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-medium tracking-[-0.03em] text-[var(--text-color)]">
+          How I work through a problem
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--border-color)]">
-          {impactMetrics.map((item) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          {problemSteps.map((item) => (
             <div
-              key={item.value + item.label}
-              className="py-7 first:pt-0 last:pb-0 md:py-2 md:first:pt-2 md:last:pb-2 md:px-10 text-center flex flex-col justify-between items-center gap-4"
+              key={item.step}
+              className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-color)] p-6 sm:p-7 space-y-2.5"
             >
-              <div className="space-y-2.5">
-                <div className="font-geist-serif text-5xl sm:text-6xl font-normal tracking-[-0.02em] text-[var(--accent-dot)]">
-                  {item.value}
-                </div>
-                <div className="text-base sm:text-lg font-medium text-[var(--text-color)]">
-                  {item.label}
-                </div>
-                <p className="text-sm sm:text-[15px] text-[var(--text-muted)] leading-relaxed max-w-sm mx-auto">
-                  {item.detail}
-                </p>
+              <div className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent-rust)]">
+                {item.step}
               </div>
-
-              <button
-                onClick={() => handleItemClick(item)}
-                className="text-sm text-[var(--text-muted)] hover:text-[var(--text-color)] inline-flex items-center gap-1 cursor-pointer"
-              >
-                {item.ctaLabel} <ArrowRight size={14} strokeWidth={1.75} />
-              </button>
+              <h3 className="text-lg sm:text-xl font-medium tracking-[-0.02em] text-[var(--text-color)]">
+                {item.title}
+              </h3>
+              <p className="text-sm sm:text-[15px] text-[var(--text-muted)] leading-relaxed">
+                {item.text}
+              </p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Latest Writing / Featured Insight */}
-      <section className="w-full space-y-6 border-t border-[var(--border-color)] pt-14">
+      {/* 4. Experiences — IIT Kharagpur & UltraTech Cement */}
+      <section className="space-y-8 border-t border-[var(--border-color)] pt-14">
         <div className="flex items-end justify-between gap-4">
-          <h2 className="font-geist-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-[-0.015em] text-[var(--text-color)]">
-            Latest Writing
-          </h2>
-          <button
-            onClick={() => onNavigate('writings')}
-            className="text-sm text-[var(--text-muted)] hover:text-[var(--text-color)] inline-flex items-center gap-1 cursor-pointer pb-1"
-          >
-            View all <ArrowRight size={15} strokeWidth={1.75} />
-          </button>
-        </div>
-
-        <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div className="space-y-4 max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-xs font-medium text-[var(--text-muted)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-dot)]" />
-              <span>{spotlight.label}</span>
-            </div>
-
-            <button
-              onClick={() => handleItemClick(spotlight)}
-              className="text-left group cursor-pointer"
-            >
-              <h3 className="font-geist-serif text-2xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.015em] leading-[1.12] text-[var(--text-color)] inline">
-                {spotlight.title}
-              </h3>
-              <ChevronRight
-                size={26}
-                strokeWidth={1.75}
-                className="inline-block ml-1.5 -mt-1 text-[var(--accent-dot)] group-hover:translate-x-0.5 transition-transform"
-              />
-            </button>
-
-            <p className="text-[15px] sm:text-lg text-[var(--text-muted)] leading-[1.75]">
-              {spotlight.description}
-            </p>
-          </div>
-
-          <button
-            onClick={() => handleItemClick(spotlight)}
-            className="text-[15px] font-medium text-[var(--text-color)] hover:opacity-80 inline-flex items-center gap-1.5 shrink-0 w-fit cursor-pointer"
-          >
-            {spotlight.ctaLabel} <ArrowRight size={16} strokeWidth={1.75} />
-          </button>
-        </div>
-      </section>
-
-      {/* Experiences Preview — Top 2 Roles */}
-      <section className="w-full space-y-6 border-t border-[var(--border-color)] pt-14">
-        <div className="flex items-end justify-between gap-4">
-          <h2 className="font-geist-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-[-0.015em] text-[var(--text-color)]">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-medium tracking-[-0.03em] text-[var(--text-color)]">
             Experiences
           </h2>
           <button
             onClick={() => onNavigate('experiences')}
-            className="text-sm text-[var(--text-muted)] hover:text-[var(--text-color)] inline-flex items-center gap-1 cursor-pointer pb-1"
+            className="text-sm sm:text-[15px] font-medium text-[var(--accent-primary)] hover:underline underline-offset-4 inline-flex items-center gap-1 cursor-pointer"
           >
-            View all <ArrowRight size={15} strokeWidth={1.75} />
+            All experiences <ArrowRight size={15} strokeWidth={2} />
           </button>
         </div>
 
         <div className="border-t border-[var(--border-color)] divide-y divide-[var(--border-color)]">
           {featuredExperiences.map((exp) => (
-            <div
+            <article
               key={exp.id}
-              className="py-6 sm:py-8 flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-10"
+              className="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-10 items-start"
             >
-              <div className="space-y-1.5 min-w-0 max-w-5xl">
-                <button
-                  onClick={() => onSelectExperience(exp.slug)}
-                  className="font-geist-serif text-left text-2xl sm:text-[28px] font-normal text-[var(--text-color)] hover:opacity-80 cursor-pointer"
-                >
-                  {exp.company}
-                </button>
-                <div className="text-sm sm:text-[15px] text-[var(--text-subtle)]">
-                  {exp.role} · {exp.period}
+              <div className="md:col-span-4 space-y-1.5">
+                <div className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--accent-rust)]">
+                  {exp.period}
                 </div>
-                <p className="text-[15px] sm:text-base text-[var(--text-muted)] leading-relaxed pt-0.5">
-                  {exp.description}
-                </p>
+                <h3 className="text-xl font-medium tracking-[-0.02em] text-[var(--text-color)]">
+                  {exp.company}
+                </h3>
+                <div className="text-sm sm:text-[15px] text-[var(--text-muted)]">{exp.role}</div>
               </div>
 
-              <button
-                onClick={() => onSelectExperience(exp.slug)}
-                className="text-sm text-[var(--text-muted)] hover:text-[var(--text-color)] inline-flex items-center gap-1 shrink-0 w-fit sm:pt-1.5 cursor-pointer"
-              >
-                Read details <ArrowRight size={15} strokeWidth={1.75} />
-              </button>
-            </div>
+              <div className="md:col-span-8 space-y-3.5">
+                <p className="text-[15px] sm:text-base lg:text-[17px] text-[var(--text-muted)] leading-relaxed">
+                  {exp.description}
+                </p>
+                <button
+                  onClick={() => onSelectExperience(exp.slug)}
+                  className="group text-sm sm:text-[15px] font-medium text-[var(--accent-primary)] inline-flex items-center gap-1 cursor-pointer"
+                >
+                  Read in detail
+                  <ArrowRight
+                    size={15}
+                    strokeWidth={2}
+                    className="group-hover:translate-x-0.5 transition-transform"
+                  />
+                </button>
+              </div>
+            </article>
           ))}
         </div>
       </section>
 
-      {/* Selected Work Index — Full Descriptions, No Trailing Bottom Line */}
-      <section className="w-full space-y-6 border-t border-[var(--border-color)] pt-14">
+      {/* 5. Selected Work — 3-Column Grid */}
+      <section className="space-y-8 border-t border-[var(--border-color)] pt-14">
         <div className="flex items-end justify-between gap-4">
-          <h2 className="font-geist-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-[-0.015em] text-[var(--text-color)]">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-medium tracking-[-0.03em] text-[var(--text-color)]">
             Selected Work
           </h2>
           <button
             onClick={() => onNavigate('projects')}
-            className="text-sm text-[var(--text-muted)] hover:text-[var(--text-color)] inline-flex items-center gap-1 cursor-pointer pb-1"
+            className="text-sm sm:text-[15px] font-medium text-[var(--accent-primary)] hover:underline underline-offset-4 inline-flex items-center gap-1 cursor-pointer"
           >
-            View all <ArrowRight size={15} strokeWidth={1.75} />
+            All projects <ArrowRight size={15} strokeWidth={2} />
           </button>
         </div>
 
-        <div className="border-t border-[var(--border-color)] divide-y divide-[var(--border-color)]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {featuredProjects.map((project) => {
             const targetUrl = project.live || project.github;
 
             return (
-              <div
+              <article
                 key={project.id}
-                className="py-6 sm:py-8 flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-10"
+                className="flex flex-col justify-between gap-6 rounded-xl border border-[var(--border-color)] bg-[var(--bg-color)] hover:bg-[var(--bg-surface)] p-7 lg:p-8 transition-colors"
               >
-                <div className="space-y-1.5 min-w-0 max-w-5xl">
-                  <div className="font-geist-serif text-2xl sm:text-[28px] font-normal text-[var(--text-color)]">
-                    {project.title}
+                <div className="space-y-3">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--accent-rust)]">
+                    {project.category}
                   </div>
-                  <p className="text-[15px] sm:text-base text-[var(--text-muted)] leading-relaxed">
+                  <h3 className="text-xl font-medium tracking-[-0.02em] leading-snug text-[var(--text-color)]">
+                    {project.title}
+                  </h3>
+                  <p className="text-sm sm:text-[15px] text-[var(--text-muted)] leading-relaxed line-clamp-4">
                     {project.summary}
                   </p>
                 </div>
@@ -358,37 +267,72 @@ export default function Home({ onNavigate, onSelectWriting, onSelectExperience }
                     href={targetUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-[var(--text-muted)] hover:text-[var(--text-color)] inline-flex items-center gap-1 shrink-0 w-fit sm:pt-1.5"
+                    className="text-sm sm:text-[15px] font-medium text-[var(--accent-primary)] hover:underline underline-offset-4 inline-flex items-center gap-1 w-fit"
                   >
-                    View <ArrowUpRight size={15} strokeWidth={1.75} />
+                    Open project <ArrowUpRight size={15} strokeWidth={2} />
                   </a>
                 )}
-              </div>
+              </article>
             );
           })}
         </div>
       </section>
 
-      {/* Grounded Contact Preview Card */}
-      <section className="w-full border-t border-[var(--border-color)] pt-14">
-        <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-8 sm:p-11 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-xl">
-            <h2 className="font-geist-serif text-2xl sm:text-3xl lg:text-4xl font-normal tracking-[-0.015em] text-[var(--text-color)]">
-              Let’s talk.
-            </h2>
-            <p className="text-[15px] sm:text-base text-[var(--text-muted)] leading-relaxed">
-              Open to internships, full-time roles, and honest conversations about interesting
-              problems.
+      {/* 6. Featured Writing */}
+      <section className="space-y-8 border-t border-[var(--border-color)] pt-14">
+        <div className="flex items-end justify-between gap-4">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-medium tracking-[-0.03em] text-[var(--text-color)]">
+            Latest Writing
+          </h2>
+          <button
+            onClick={() => onNavigate('writings')}
+            className="text-sm sm:text-[15px] font-medium text-[var(--accent-primary)] hover:underline underline-offset-4 inline-flex items-center gap-1 cursor-pointer"
+          >
+            All writings <ArrowRight size={15} strokeWidth={2} />
+          </button>
+        </div>
+
+        <article className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-color)] p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          <div className="lg:col-span-8 space-y-3.5">
+            <div className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent-rust)]">
+              Article · {spotlight.date}
+            </div>
+            <button
+              onClick={() => onSelectWriting(spotlight.target)}
+              className="text-left group cursor-pointer"
+            >
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-medium tracking-[-0.03em] leading-tight text-[var(--text-color)] group-hover:text-[var(--accent-primary)] transition-colors">
+                {spotlight.title}
+              </h3>
+            </button>
+            <p className="text-[15px] sm:text-base lg:text-[17px] text-[var(--text-muted)] leading-relaxed max-w-3xl">
+              {spotlight.description}
             </p>
           </div>
 
-          <button
-            onClick={() => onNavigate('contact')}
-            className="px-6 py-2.5 text-[15px] font-medium rounded-full border border-[var(--border-hover)] bg-[var(--bg-color)] text-[var(--text-color)] hover:bg-[var(--bg-surface-hover)] inline-flex items-center gap-2 shrink-0 w-fit cursor-pointer"
-          >
-            Get in touch <ArrowRight size={15} strokeWidth={1.75} />
-          </button>
-        </div>
+          <div className="lg:col-span-4 lg:flex lg:justify-end">
+            <button
+              onClick={() => onSelectWriting(spotlight.target)}
+              className="px-6 py-3 rounded-full border border-[var(--accent-primary)] text-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-[#FDFFF1] text-sm sm:text-[15px] font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
+            >
+              Read article <ArrowRight size={15} strokeWidth={2} />
+            </button>
+          </div>
+        </article>
+      </section>
+
+      {/* 7. Quiet Editorial Closing Line (Leads Directly Into Terracotta Footer) */}
+      <section className="pt-8 border-t border-[var(--border-color)] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <p className="text-xl sm:text-2xl lg:text-[28px] font-medium tracking-[-0.03em] text-[var(--accent-rust)]">
+          Have a question or a good problem in mind? Reach out anytime.
+        </p>
+
+        <button
+          onClick={() => onNavigate('contact')}
+          className="px-6 py-2.5 rounded-full bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-[#FDFFF1] text-sm sm:text-[15px] font-medium inline-flex items-center gap-2 shrink-0 w-fit transition-colors cursor-pointer"
+        >
+          Get in touch <ArrowRight size={15} strokeWidth={2} />
+        </button>
       </section>
     </div>
   );

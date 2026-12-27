@@ -13,21 +13,29 @@ export default function Projects() {
       : projectsData.filter((project) => project.category === activeFilter);
 
   return (
-    <div className="w-full space-y-10 sm:space-y-12">
-      <div className="space-y-6 sm:space-y-7">
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.02em] leading-[1.06] text-[var(--text-color)]">
-          Projects
-        </h1>
+    <div className="w-full space-y-12 sm:space-y-14">
+      <div className="space-y-7">
+        <div className="space-y-3 max-w-2xl">
+          <div className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--accent-rust)]">
+            Built &amp; Shipped
+          </div>
+          <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.04em] text-[var(--text-color)]">
+            Projects
+          </h1>
+          <p className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed">
+            Small tools, dashboards and engineering systems built to solve and analyze specific problems.
+          </p>
+        </div>
 
-        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-sm pb-5 border-b border-[var(--border-color)]">
+        <div className="flex flex-wrap items-center gap-2 pb-6 border-b border-[var(--border-color)]">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveFilter(cat)}
-              className={`px-4 py-1.5 rounded-full border cursor-pointer ${
+              className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors cursor-pointer ${
                 activeFilter === cat
-                  ? 'border-[var(--border-hover)] bg-[var(--bg-surface)] text-[var(--text-color)] font-medium'
-                  : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-color)]'
+                  ? 'bg-[var(--accent-primary)] text-[#FDFFF1]'
+                  : 'border border-[var(--border-color)] text-[var(--text-muted)] hover:border-[var(--border-hover)] hover:text-[var(--text-color)]'
               }`}
             >
               {cat}
@@ -36,31 +44,33 @@ export default function Projects() {
         </div>
       </div>
 
-      <div className="divide-y divide-[var(--border-color)]">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
         {filteredProjects.map((project) => (
-          <article key={project.id} className="py-6 sm:py-8 first:pt-2 space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-8">
-              <h2 className="font-geist-serif text-2xl sm:text-[26px] lg:text-[28px] font-normal tracking-[-0.015em] leading-snug text-[var(--text-color)]">
+          <article
+            key={project.id}
+            className="flex flex-col justify-between gap-6 rounded-xl border border-[var(--border-color)] bg-[var(--bg-color)] hover:bg-[var(--bg-surface)] p-7 lg:p-8 transition-colors"
+          >
+            <div className="space-y-3">
+              <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--accent-rust)]">
+                {project.category}
+              </div>
+              <h2 className="text-xl sm:text-2xl font-medium tracking-[-0.025em] leading-snug text-[var(--text-color)]">
                 {project.title}
               </h2>
-              <span className="text-sm text-[var(--text-subtle)] shrink-0">
-                {project.category}
-              </span>
+              <p className="text-[15px] text-[var(--text-muted)] leading-[1.7]">
+                {project.summary}
+              </p>
             </div>
 
-            <p className="text-[15px] sm:text-base text-[var(--text-muted)] leading-relaxed max-w-4xl">
-              {project.summary}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-6 text-sm pt-1.5">
+            <div className="flex flex-wrap items-center gap-6 text-sm sm:text-[15px] font-medium pt-1">
               {project.github && (
                 <a
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--text-color)] hover:opacity-80 inline-flex items-center gap-1"
+                  className="text-[var(--accent-primary)] hover:underline underline-offset-4 inline-flex items-center gap-1"
                 >
-                  GitHub <ArrowUpRight size={15} strokeWidth={1.75} />
+                  GitHub <ArrowUpRight size={14} strokeWidth={2} />
                 </a>
               )}
               {project.live && (
@@ -68,9 +78,9 @@ export default function Projects() {
                   href={project.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--text-color)] hover:opacity-80 inline-flex items-center gap-1"
+                  className="text-[var(--accent-primary)] hover:underline underline-offset-4 inline-flex items-center gap-1"
                 >
-                  Live Demo <ArrowUpRight size={15} strokeWidth={1.75} />
+                  Live Demo <ArrowUpRight size={14} strokeWidth={2} />
                 </a>
               )}
             </div>

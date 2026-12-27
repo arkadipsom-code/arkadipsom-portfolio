@@ -118,7 +118,8 @@ export default function App() {
       <Analytics />
 
       {/* Full-Width Header with Inset Underline & Mobile Hamburger */}
-      <header className="w-full px-6 sm:px-10 lg:px-14">
+      {/* Full-Width Header */}
+      <header className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20">
         <div className="w-full py-5 sm:py-6 border-b border-[var(--border-color)] flex items-center justify-between gap-4">
           <button
             onClick={() => handleTabChange('home')}
@@ -131,7 +132,7 @@ export default function App() {
           </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden sm:flex items-center gap-x-8 text-base">
+          <nav className="hidden sm:flex items-center gap-x-7 lg:gap-x-9 text-[15px] lg:text-base">
             {navItems.map((item) => {
               const isActive =
                 routeState.tab === item.id ||
@@ -171,7 +172,7 @@ export default function App() {
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <nav className="sm:hidden border-b border-[var(--border-color)] py-3 flex flex-col divide-y divide-[var(--border-color)]">
+          <nav className="sm:hidden border-b border-[var(--border-color)] py-2 flex flex-col divide-y divide-[var(--border-color)]">
             {navItems.map((item) => {
               const isActive =
                 routeState.tab === item.id ||
@@ -182,7 +183,7 @@ export default function App() {
                 <button
                   key={item.id}
                   onClick={() => handleTabChange(item.id)}
-                  className={`py-3 text-left text-base cursor-pointer ${
+                  className={`py-3.5 text-left text-base cursor-pointer ${
                     isActive
                       ? 'text-[var(--text-color)] font-medium'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-color)]'
@@ -196,20 +197,17 @@ export default function App() {
         )}
       </header>
 
-      {/* Main Content */}
-      <main className="w-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-14 pt-12 sm:pt-16 pb-24 flex-1">
+      {/* Main Content — Full Width */}
+      <main className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20 pt-10 sm:pt-14 lg:pt-20 pb-20 sm:pb-24 flex-1">
         {renderContent()}
       </main>
 
-      {/* Footer with Inset Top Rule */}
-      <footer className="w-full px-6 sm:px-10 lg:px-14">
+      {/* Footer */}
+      <footer className="w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-20">
         <div className="w-full py-8 border-t border-[var(--border-color)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-[var(--text-muted)]">
           <div>© {new Date().getFullYear()} Arkadip Som. All rights reserved.</div>
           <div className="flex flex-wrap items-center gap-6">
-            <a
-              href="mailto:arkadipsom@gmail.com"
-              className="hover:text-[var(--text-color)]"
-            >
+            <a href="mailto:arkadipsom@gmail.com" className="hover:text-[var(--text-color)]">
               Email
             </a>
             <a

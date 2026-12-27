@@ -13,8 +13,8 @@ export default function ExperienceDetail({
 
   if (!exp) {
     return (
-      <div className="space-y-5 py-12 max-w-[680px] mx-auto">
-        <h1 className="text-3xl font-medium tracking-tight text-[var(--text-color)]">
+      <div className="space-y-5 py-12 max-w-4xl mx-auto">
+        <h1 className="font-geist-serif text-3xl font-normal tracking-tight text-[var(--text-color)]">
           Experience not found
         </h1>
         <button
@@ -35,9 +35,8 @@ export default function ExperienceDetail({
       : null;
 
   return (
-    <article className="w-full pb-10">
-      {/* Top Back Link */}
-      <div className="max-w-3xl mx-auto mb-10">
+    <article className="w-full max-w-4xl mx-auto pb-10">
+      <div className="mb-10">
         <button
           onClick={onBack}
           className="inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)] hover:text-[var(--text-color)] cursor-pointer"
@@ -48,16 +47,16 @@ export default function ExperienceDetail({
       </div>
 
       {/* Centered Editorial Header */}
-      <header className="max-w-3xl mx-auto text-center space-y-5 pb-10">
+      <header className="text-center space-y-5 pb-10">
         <div className="text-xs font-medium tracking-[0.14em] uppercase text-[var(--text-subtle)]">
           {exp.role}
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.03em] leading-[1.12] text-[var(--text-color)]">
+        <h1 className="font-geist-serif text-3xl sm:text-5xl font-normal tracking-[-0.02em] leading-[1.1] text-[var(--text-color)]">
           {exp.company}
         </h1>
 
-        <p className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl mx-auto">
+        <p className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-3xl mx-auto">
           {exp.description}
         </p>
 
@@ -79,24 +78,24 @@ export default function ExperienceDetail({
         </div>
       </header>
 
-      {/* Narrow Centered Reading Column */}
-      <div className="max-w-[680px] mx-auto space-y-10 text-base sm:text-[17px] text-[var(--text-color)]/90 leading-[1.82]">
+      {/* Flush max-w-4xl Reading Column */}
+      <div className="space-y-10 text-base sm:text-[17px] text-[var(--text-color)]/90 leading-[1.82]">
         <section className="space-y-3">
-          <h2 className="text-2xl sm:text-[26px] font-medium tracking-[-0.02em] text-[var(--text-color)]">
+          <h2 className="font-geist-serif text-2xl sm:text-3xl font-normal tracking-[-0.015em] text-[var(--text-color)]">
             The Problem
           </h2>
           <p>{exp.problem}</p>
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-2xl sm:text-[26px] font-medium tracking-[-0.02em] text-[var(--text-color)]">
+          <h2 className="font-geist-serif text-2xl sm:text-3xl font-normal tracking-[-0.015em] text-[var(--text-color)]">
             What I Did
           </h2>
           <p>{exp.action}</p>
         </section>
 
         <section className="space-y-4">
-          <h2 className="text-2xl sm:text-[26px] font-medium tracking-[-0.02em] text-[var(--text-color)]">
+          <h2 className="font-geist-serif text-2xl sm:text-3xl font-normal tracking-[-0.015em] text-[var(--text-color)]">
             Outcome &amp; Impact
           </h2>
           <ul className="space-y-3">
@@ -109,7 +108,6 @@ export default function ExperienceDetail({
           </ul>
         </section>
 
-        {/* Inset Callout (like McKinsey's mid-article report card) */}
         {exp.relatedWriting && (
           <section className="pt-4">
             <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
@@ -135,7 +133,7 @@ export default function ExperienceDetail({
 
       {/* Bottom Prev / Next Experience Navigation */}
       {(prevExp || nextExp) && onSelectExperience && (
-        <nav className="max-w-3xl mx-auto mt-16 pt-8 border-t border-[var(--border-color)] flex flex-col sm:flex-row sm:items-start justify-between gap-6">
+        <nav className="mt-16 pt-8 border-t border-[var(--border-color)] flex flex-col sm:flex-row sm:items-start justify-between gap-6">
           <div className="flex-1">
             {prevExp && (
               <button

@@ -37,12 +37,12 @@ export default function Contact() {
   };
 
   return (
-    <div className="w-full space-y-12">
-      <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-[var(--text-color)]">
+    <div className="w-full space-y-10 sm:space-y-12">
+      <h1 className="text-4xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.02em] leading-[1.06] text-[var(--text-color)]">
         Contact
       </h1>
 
-      <div className="grid grid-cols-1 md:grid-cols-[1fr_1.35fr] gap-10 md:gap-14 border-t border-[var(--border-color)] pt-10">
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-16 border-t border-[var(--border-color)] pt-10">
         {/* Left: Direct Info */}
         <div className="space-y-8">
           <div className="space-y-3">
@@ -50,7 +50,7 @@ export default function Contact() {
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href="mailto:arkadipsom@gmail.com"
-                className="text-base font-medium text-[var(--text-color)] underline underline-offset-4 decoration-[var(--border-hover)] hover:decoration-[var(--text-color)]"
+                className="text-base sm:text-lg font-medium text-[var(--text-color)] underline underline-offset-4 decoration-[var(--border-hover)] hover:decoration-[var(--text-color)]"
               >
                 arkadipsom@gmail.com
               </a>
@@ -116,7 +116,7 @@ export default function Contact() {
             </div>
 
             <div className="space-y-1.5">
-              <h2 className="text-2xl font-medium tracking-tight text-[var(--text-color)]">
+              <h2 className="font-geist-serif text-2xl sm:text-3xl font-normal tracking-tight text-[var(--text-color)]">
                 Message received.
               </h2>
               <p className="text-[15px] text-[var(--text-muted)] leading-relaxed max-w-md">
@@ -134,7 +134,7 @@ export default function Contact() {
         ) : (
           <form
             onSubmit={handleSubmit}
-            className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 sm:p-8 space-y-5"
+            className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 sm:p-8 lg:p-10 space-y-5"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div className="space-y-2">

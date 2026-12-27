@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Link2, Check } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Link2,
+  Check,
+  Mail,
+  Share2,
+  MessageCircle,
+} from 'lucide-react';
 import { writings } from '../data/writingsData';
 
 export default function WritingDetail({ slug, onBack, onSelectWriting }) {
@@ -14,10 +22,28 @@ export default function WritingDetail({ slug, onBack, onSelectWriting }) {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleNativeShare = async () => {
+    const shareData = {
+      title: writing.title,
+      text: writing.description || writing.title,
+      url: window.location.href,
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+      } catch (err) {
+        // User cancelled share sheet
+      }
+    } else {
+      handleCopyLink();
+    }
+  };
+
   if (!writing) {
     return (
-      <div className="space-y-5 py-12 max-w-[680px] mx-auto">
-        <h1 className="text-3xl font-medium tracking-tight text-[var(--text-color)]">
+      <div className="space-y-5 py-12 max-w-4xl mx-auto">
+        <h1 className="font-geist-serif text-3xl font-normal tracking-tight text-[var(--text-color)]">
           Writing not found
         </h1>
         <button
@@ -31,14 +57,16 @@ export default function WritingDetail({ slug, onBack, onSelectWriting }) {
     );
   }
 
+  const pageUrl = encodeURIComponent(window.location.href);
+  const shareText = encodeURIComponent(writing.title);
+
   const prevWriting = currentIndex > 0 ? writings[currentIndex - 1] : null;
   const nextWriting =
     currentIndex < writings.length - 1 ? writings[currentIndex + 1] : null;
 
   return (
-    <article className="w-full pb-10">
-      {/* Top Back Link */}
-      <div className="max-w-3xl mx-auto mb-10">
+    <article className="w-full max-w-4xl mx-auto pb-10">
+      <div className="mb-10">
         <button
           onClick={onBack}
           className="inline-flex items-center gap-1.5 text-sm text-[var(--text-muted)] hover:text-[var(--text-color)] cursor-pointer"
@@ -48,50 +76,110 @@ export default function WritingDetail({ slug, onBack, onSelectWriting }) {
         </button>
       </div>
 
-      {/* Centered McKinsey-Style Article Header */}
-      <header className="max-w-3xl mx-auto text-center space-y-5 pb-10">
+      {/* Centered Editorial Header */}
+      <header className="text-center space-y-5 pb-10">
         {writing.tags && writing.tags.length > 0 && (
           <div className="text-xs font-medium tracking-[0.14em] uppercase text-[var(--text-subtle)]">
             {writing.tags[0]}
           </div>
         )}
 
-        <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.03em] leading-[1.12] text-[var(--text-color)]">
+        <h1 className="font-geist-serif text-3xl sm:text-5xl font-normal tracking-[-0.02em] leading-[1.1] text-[var(--text-color)]">
           {writing.title}
         </h1>
 
         {writing.description && (
-          <p className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-[var(--text-muted)] leading-relaxed max-w-3xl mx-auto">
             {writing.description}
           </p>
         )}
 
-        <div className="pt-4 border-t border-[var(--border-color)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-[var(--text-subtle)]">
+        {/* McKinsey-Style Date & Share Bar */}
+        <div className="pt-5 border-t border-[var(--border-color)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-[var(--text-subtle)]">
           <div>
             {writing.date} · {writing.readTime}
           </div>
 
-          <button
-            onClick={handleCopyLink}
-            className="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-color)] cursor-pointer w-fit mx-auto sm:mx-0"
-          >
-            {copied ? (
-              <>
-                <Check size={14} />
-                <span>Link copied</span>
-              </>
-            ) : (
-              <>
-                <Link2 size={14} />
-                <span>Copy link</span>
-              </>
-            )}
-          </button>
+          <div className="flex items-center justify-center sm:justify-end gap-2.5">
+            <span className="text-xs text-[var(--text-muted)] mr-1">Share</span>
+
+            {/* LinkedIn */}
+            <a
+              href={`https://www.linkedin.com/sharing/share-offsite/?url=${pageUrl}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share on LinkedIn"
+              title="Share on LinkedIn"
+              className="h-8 w-8 rounded-full border border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-color)] hover:border-[var(--border-hover)] inline-flex items-center justify-center text-[11px] font-semibold"
+            >
+              in
+            </a>
+
+            {/* X / Twitter */}
+            <a
+              href={`https://twitter.com/intent/tweet?url=${pageUrl}&text=${shareText}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share on X"
+              title="Share on X"
+              className="h-8 w-8 rounded-full border border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-color)] hover:border-[var(--border-hover)] inline-flex items-center justify-center text-xs font-medium"
+            >
+              𝕏
+            </a>
+
+            {/* WhatsApp */}
+            <a
+              href={`https://wa.me/?text=${shareText}%20${pageUrl}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Share on WhatsApp"
+              title="Share on WhatsApp"
+              className="h-8 w-8 rounded-full border border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-color)] hover:border-[var(--border-hover)] inline-flex items-center justify-center"
+            >
+              <MessageCircle size={14} strokeWidth={1.75} />
+            </a>
+
+            {/* Email */}
+            <a
+              href={`mailto:?subject=${shareText}&body=${shareText}%0A%0A${pageUrl}`}
+              aria-label="Share via Email"
+              title="Share via Email"
+              className="h-8 w-8 rounded-full border border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-color)] hover:border-[var(--border-hover)] inline-flex items-center justify-center"
+            >
+              <Mail size={14} strokeWidth={1.75} />
+            </a>
+
+            {/* Native Device Share (Instagram, Messages, etc.) */}
+            <button
+              onClick={handleNativeShare}
+              aria-label="More share options"
+              title="Share to Instagram or other apps"
+              className="h-8 w-8 rounded-full border border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-color)] hover:border-[var(--border-hover)] inline-flex items-center justify-center cursor-pointer"
+            >
+              <Share2 size={14} strokeWidth={1.75} />
+            </button>
+
+            <span className="h-5 w-px bg-[var(--border-color)] mx-0.5" />
+
+            {/* Copy Link */}
+            <button
+              onClick={handleCopyLink}
+              aria-label="Copy link"
+              title={copied ? 'Copied!' : 'Copy link'}
+              className="h-8 w-8 rounded-full border border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-color)] hover:border-[var(--border-hover)] inline-flex items-center justify-center cursor-pointer"
+            >
+              {copied ? (
+                <Check size={14} strokeWidth={1.75} />
+              ) : (
+                <Link2 size={14} strokeWidth={1.75} />
+              )}
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Narrow Centered Reading Column */}
-      <div className="max-w-[680px] mx-auto space-y-6 text-base sm:text-[17px] text-[var(--text-color)]/90 leading-[1.82]">
+      {/* Flush max-w-4xl Reading Column */}
+      <div className="space-y-6 text-base sm:text-[17px] text-[var(--text-color)]/90 leading-[1.82]">
         {writing.content.map((block, index) => {
           if (block.type === 'paragraph') {
             return <p key={index}>{block.text}</p>;
@@ -100,7 +188,7 @@ export default function WritingDetail({ slug, onBack, onSelectWriting }) {
             return (
               <h2
                 key={index}
-                className="text-2xl sm:text-[26px] font-medium tracking-[-0.02em] leading-snug text-[var(--text-color)] pt-7"
+                className="font-geist-serif text-2xl sm:text-3xl font-normal tracking-[-0.015em] leading-snug text-[var(--text-color)] pt-7"
               >
                 {block.text}
               </h2>
@@ -108,7 +196,7 @@ export default function WritingDetail({ slug, onBack, onSelectWriting }) {
           }
           if (block.type === 'image') {
             return (
-              <figure key={index} className="my-10 space-y-2.5 lg:-mx-12">
+              <figure key={index} className="my-10 space-y-2.5">
                 <img
                   src={block.url}
                   alt={block.caption || 'Article image'}
@@ -124,7 +212,7 @@ export default function WritingDetail({ slug, onBack, onSelectWriting }) {
           }
           if (block.type === 'video') {
             return (
-              <figure key={index} className="my-10 space-y-2.5 lg:-mx-12">
+              <figure key={index} className="my-10 space-y-2.5">
                 <div className="w-full rounded-xl overflow-hidden border border-[var(--border-color)] bg-black/50">
                   <video
                     src={block.url}
@@ -133,7 +221,7 @@ export default function WritingDetail({ slug, onBack, onSelectWriting }) {
                     muted
                     loop
                     playsInline
-                    className="w-full max-h-[480px] object-cover"
+                    className="w-full max-h-[520px] object-cover"
                   />
                 </div>
                 {block.caption && (
@@ -147,7 +235,6 @@ export default function WritingDetail({ slug, onBack, onSelectWriting }) {
           return null;
         })}
 
-        {/* Tags Footer */}
         {writing.tags && writing.tags.length > 0 && (
           <div className="pt-8 flex flex-wrap gap-2">
             {writing.tags.map((tag, idx) => (
@@ -162,9 +249,9 @@ export default function WritingDetail({ slug, onBack, onSelectWriting }) {
         )}
       </div>
 
-      {/* Bottom Prev / Next Post Navigation */}
+      {/* Bottom Prev / Next Navigation */}
       {(prevWriting || nextWriting) && onSelectWriting && (
-        <nav className="max-w-3xl mx-auto mt-16 pt-8 border-t border-[var(--border-color)] flex flex-col sm:flex-row sm:items-start justify-between gap-6">
+        <nav className="mt-16 pt-8 border-t border-[var(--border-color)] flex flex-col sm:flex-row sm:items-start justify-between gap-6">
           <div className="flex-1">
             {prevWriting && (
               <button

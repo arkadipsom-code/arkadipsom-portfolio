@@ -70,7 +70,7 @@ export default function Home({ onNavigate, onSelectWriting, onSelectExperience }
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <div className="lg:col-span-7 space-y-6">
           <h1 className="text-4xl sm:text-5xl lg:text-[54px] xl:text-[60px] font-medium leading-[1.06] tracking-[-0.04em] text-[var(--text-color)]">
-            A decent, employable jack of all trade. Part time dishwasher, full time thinker.
+            A decent, employable jack of all trade. Radical optimist with a skeptic filter.
           </h1>
 
           <p className="text-base sm:text-lg lg:text-[19px] text-[var(--text-muted)] leading-[1.65] max-w-2xl">
@@ -142,7 +142,7 @@ export default function Home({ onNavigate, onSelectWriting, onSelectExperience }
 
         <div className="md:col-span-8 space-y-4 text-[15px] sm:text-base lg:text-[17px] text-[var(--text-muted)] leading-[1.75] max-w-3xl">
           <p>
-            Hi, I am Arkadip, a third-year Civil Engineering student at IIEST Shibpur. Alongside coursework, I work with Python, data and simple web tools. So far that has meant auditing cement quality at a factory and studying traffic jams across Kolkata.
+            Hi, I am Arkadip, a pre-final year Civil Engineering student at IIEST Shibpur. Alongside coursework, I work with Python, data and simple web tools. So far that has meant auditing cement quality at a factory and studying traffic jams across Kolkata.
           </p>
           <p>
             I want to start my career in consulting or analyst roles where clear thinking solves real business problems. Down the line, I plan to deepen my business foundation and eventually build something of my own.

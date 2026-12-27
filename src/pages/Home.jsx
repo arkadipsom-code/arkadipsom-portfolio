@@ -90,7 +90,7 @@ export default function Home({ onNavigate, onSelectWriting, onSelectExperience }
             <div className="max-w-md rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="inline-flex items-center gap-2.5 text-sm text-[var(--text-color)]">
                 <span className="h-2 w-2 rounded-full bg-[var(--accent-dot)] shrink-0" />
-                <span>Open to Summer Internship ’27</span>
+                <span>Open to Summer Internship ’27 (17 May - 16 July '27)</span>
               </div>
 
               <div className="text-xs sm:text-[13px] text-[var(--text-subtle)] shrink-0">

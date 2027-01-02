@@ -231,7 +231,7 @@ export default function Home({ onNavigate, onSelectWriting, onSelectExperience }
       <section className="space-y-8 border-t border-[var(--border-color)] pt-14">
         <div className="flex items-end justify-between gap-4">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-medium tracking-[-0.03em] text-[var(--text-color)]">
-            Selected Work
+            Selected Projects
           </h2>
           <button
             onClick={() => onNavigate('projects')}

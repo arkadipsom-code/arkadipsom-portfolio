@@ -26,11 +26,11 @@ export default function Home({ onNavigate, onSelectWriting, onSelectExperience }
   const nowUpdates = [
     {
       label: 'Research',
-      text: 'Wrapping up a winter internship at IIT Kharagpur on Central Kolkata traffic modeling and preparing a paper for a conference.',
+      text: 'Completed my winter internship at IIT Kharagpur on Central Kolkata traffic modeling. Currently preparing a manuscript for IEEE ITSC 2027.',
     },
     {
       label: 'Studies',
-      text: 'Starting Semester 6 of B.Tech in Civil Engineering at IIEST Shibpur in January 2027.',
+      text: 'Starting Semester 6 of B.Tech in Civil Engineering at IIEST Shibpur.',
     },
     {
       label: 'Up Next',

@@ -7,13 +7,14 @@
     "period": "Dec 2026",
     "location": "Kharagpur, West Bengal",
     "url": "https://www.iitkgp.ac.in/",
-    "description": "Researching urban traffic congestion in Central Kolkata under Prof. Nandan Maiti using live traffic data and machine learning models.",
-    "problem": "City traffic in Central Kolkata swings sharply by time of day and events, making it hard to tell which roads slow down first and which alternate routes absorb the spillover.",
-    "action": "Working under Prof. Nandan Maiti to collect live road data using the TomTom Traffic Flow API and build forecasting pipelines in Python. Testing how neural network models (STGCN, DCRNN and Graph WaveNet) compare against standard tabular baselines.",
+    "description": "Completed a winter research internship under Prof. Nandan Maiti modeling urban traffic congestion in Central Kolkata with live API telemetry and spatio-temporal Graph Neural Networks.",
+    "problem": "Central Kolkata traffic stays nearly flat for most of the day before dropping sharply during peak hours and local disruptions. Standard Graph Neural Networks handle sudden drops well but overfit during steady flow, where a simple persistence baseline beats them.",
+    "action": "Built a crash-safe Python logger using the TomTom Traffic Flow API across 8 arterial corridors, collecting 480 cycles (3,336 valid speed readings) over 5 days with gap-aware preprocessing and strict outage masking. Designed Residual-Gated Graph WaveNet (RG-GWN), a dual-branch model pairing a raw Graph WaveNet stream with a zero-initialized residual stream controlled by a learned regime gate.",
     "impact": [
-      "Built a live data logger that captured 1,920 readings over 16 hours during the Salt Lake Stadium concert with a 100% API success rate across 8 unique road segments.",
-      "Central Kolkata modeling and error benchmarking are currently in progress; final numbers will be added once the runs are complete.",
-      "Drafting a conference research paper based on the findings to submit for review."
+      "Achieved 1.144 km/h test MAE (6.26% MAPE, 1.247 km/h RawObs MAE) in a 10-seed ensemble ablation, outperforming persistence (1.164 km/h), HistGradientBoosting (1.275 km/h) and matched Graph WaveNet (1.218 km/h, paired Wilcoxon p < 0.0001).",
+      "Outperformed matched Graph WaveNet on all 8 of 8 monitored corridors and cut steady-state error from 0.593 to 0.497 km/h while preserving abrupt-shift accuracy.",
+      "Logged 1,920 readings over 16 hours during the Salt Lake Stadium concert with a 100% API success rate across 8 unique road segments.",
+      "Preparing an IEEE conference manuscript (IEEE ITSC 2027) covering the dataset, architecture and validation results."
     ],
     "relatedWriting": {
       "slug": "vybk-stadium-concert-traffic-study",
